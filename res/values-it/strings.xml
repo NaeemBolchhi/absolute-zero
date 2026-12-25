@@ -84,7 +84,6 @@
     <string name="pref_intelligentfreeze_freeze_fdroid_sum">Solitamente le app di F-Droid non vengono eseguite in background così spesso.</string>
     <string name="if_you_like_this_app">Se ti piace questa app</string>
     <string name="plz_help_translating">…aiuta a tradurre.</string>
-    <string name="plz_donate">…per favore, sii un eroe e dona.</string>
     <string name="changed_freeze_mode">Modalità di congelamento modificata</string>
     <string name="other_apps">Altre App</string>
     <string name="pref_title_standard_freeze_mode_system">Modalità di Congelamento Predefinita (app sistema)</string>

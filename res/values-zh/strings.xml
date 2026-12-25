@@ -121,7 +121,6 @@ along with SuperFreezZ.  If not, see <http://www.gnu.org/licenses/>.
     <string name="pref_intelligentfreeze_freeze_fdroid_sum">F-Droid 应用通常不会频繁地在后台运行.</string>
     <string name="if_you_like_this_app">如果您喜欢这个app…</string>
     <string name="plz_help_translating">…请帮忙翻译它.</string>
-    <string name="plz_donate">…请做一名英雄并捐款.</string>
     <string name="changed_freeze_mode">冻结模式已更改</string>
     <string name="other_apps">其他app</string>
     <string name="pref_title_standard_freeze_mode_system">标准冻结模式(系统app）</string>

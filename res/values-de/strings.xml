@@ -139,7 +139,6 @@
     <string name="system_apps">System-Apps</string>
     <string name="fdroid_app_not_pending_freeze">F-Droid App</string>
     <string name="version_abbrev">v</string>
-    <string name="plz_donate">…bitte seien Sie ein Held und spenden Sie.</string>
     <string name="changed_freeze_mode">Einfrier-modus geändert</string>
     <string name="accessibility_service">Bedienungshilfe</string>
     <string name="accessibility_service_dialog_message">Absolute Zero benötigt die Bedienungshilfe, um das Einfrieren zu automatisieren. \n \nBitte Absolute Zero auswählen, dann Zugriff gewähren.</string>

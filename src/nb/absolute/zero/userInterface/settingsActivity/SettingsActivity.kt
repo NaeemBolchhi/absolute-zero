@@ -146,6 +146,12 @@ class SettingsActivity : AppCompatActivity() {
 				true
 			}
 
+			// Hidden when the build has no repository link
+			findPreference<Preference>("source_code")?.apply {
+				isVisible = BuildConfig.SOURCE_URL.isNotEmpty()
+				intent = Intent(Intent.ACTION_VIEW, Uri.parse(BuildConfig.SOURCE_URL))
+			}
+
 			findPreference<Preference>("send_logs")?.setOnPreferenceClickListener {
 				shareLogs()
 				true

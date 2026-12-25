@@ -84,7 +84,6 @@
     <string name="pref_intelligentfreeze_freeze_fdroid_sum">Приложения из F-Droid обычно не запускаются в фоновом режиме.</string>
     <string name="if_you_like_this_app">Если вам нравится это приложение…</string>
     <string name="plz_help_translating">Пожалуйста, помогите с переводом.</string>
-    <string name="plz_donate">Пожалуйста, пожертвуйте и станьте героем.</string>
     <string name="changed_freeze_mode">Режим остановки изменён</string>
     <string name="other_apps">Другие приложения</string>
     <string name="pref_title_standard_freeze_mode_system">Стандартный режим остановки системных приложений</string>

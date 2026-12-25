@@ -84,7 +84,6 @@
     <string name="pref_intelligentfreeze_freeze_fdroid_sum">F-Droid-programmer kjører vanligvis ikke så ofte i bakgrunnen.</string>
     <string name="if_you_like_this_app">Hvis du liker dette programmet…</string>
     <string name="plz_help_translating">…Hjelp til å oversette det.</string>
-    <string name="plz_donate">…Vær en helt og doner.</string>
     <string name="changed_freeze_mode">Endret frysningsmodus</string>
     <string name="other_apps">Andre programmer</string>
     <string name="pref_title_standard_freeze_mode_system">Forvalgt frysemodus (systemprogrammer)</string>

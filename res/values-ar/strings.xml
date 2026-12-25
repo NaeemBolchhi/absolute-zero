@@ -132,7 +132,6 @@ along with SuperFreezZ.  If not, see <http://www.gnu.org/licenses/>.
     <string name="pref_intelligentfreeze_freeze_fdroid_sum">عادةً لا تعمل تطبيقات F-Droid في الخلفية كثيرًا.</string>
     <string name="if_you_like_this_app">إذا أعجبك هذا التطبيق…</string>
     <string name="plz_help_translating">… الرجاء المساعدة في ترجمته.</string>
-    <string name="plz_donate">… من فضلك كن بطلا وتبرع.</string>
     <string name="changed_freeze_mode">تم تغيير وضع التجميد</string>
     <string name="freeze_shortcut_label_screen_off">الشاشة مقفلة</string>
     <string name="accessibility_service">خدمة الوصول</string>

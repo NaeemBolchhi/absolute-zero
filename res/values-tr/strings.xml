@@ -70,7 +70,6 @@
     <string name="pref_intelligentfreeze_freeze_fdroid_sum">F-Droid uygulamaları genellikle arka planda pek fazla çalışmaz.</string>
     <string name="if_you_like_this_app">Bu uygulamayı beğendiysen…</string>
     <string name="plz_help_translating">…lütfen çevirmeye yardım edin.</string>
-    <string name="plz_donate">…lütfen bir kahraman olun ve bağış yapın.</string>
     <string name="changed_freeze_mode">Dondurma modu değişti</string>
     <string name="no_apps_pending_freeze">[DONDURULMAYI BEKLEYEN UYGULAMA YOK]</string>
     <string name="pref_header_appslist_summary">Özel uygulamaları göster, standart dondurma modu</string>

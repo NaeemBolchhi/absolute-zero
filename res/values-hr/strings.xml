@@ -32,7 +32,6 @@
     <string name="freeze_question">Zamrznuti ovaj program\?</string>
     <string name="accessibility_service_dialog_message">Za automatiziranje zamrzavanja Absolute Zero treba uslugu pristupačnosti. \n \nOdaberi Absolute Zero, a zatim aktiviraj pristup.</string>
     <string name="msg_search">Traži</string>
-    <string name="plz_donate">… budi heroj i doniraj.</string>
     <string name="intro_header_welcome">pozdrav u</string>
     <string name="sf_crashed">Absolute Zero se srušio. Molimo te da prijaviš grešku.</string>
     <string name="appslist_show_special">Pokaži posebne programe u popisu</string>

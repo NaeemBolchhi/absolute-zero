@@ -84,7 +84,6 @@
     <string name="pref_intelligentfreeze_freeze_fdroid_sum">Habituellement, les applis F-Droid ne fonctionnent pas beaucoup en arrière-plan.</string>
     <string name="if_you_like_this_app">Si vous aimez cette application…</string>
     <string name="plz_help_translating">… s\'il vous plaît, aidez à la traduire.</string>
-    <string name="plz_donate">… devenez un héros en faisant un don.</string>
     <string name="changed_freeze_mode">Changement de mode Gel</string>
     <string name="other_apps">Autres applications</string>
     <string name="pref_title_standard_freeze_mode_system">Mode Geler standard (applications système)</string>

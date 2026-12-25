@@ -126,7 +126,7 @@ along with SuperFreezZ.  If not, see <http://www.gnu.org/licenses/>.
     <string name="share_logs">Share logs using…</string>
     <string name="sf_crashed">Absolute Zero crashed. Please send a report, if you did not already do it.</string>
     <string name="report">Report an issue, propose a feature, …</string>
-    <string name="send_logs">Send logs</string>
+    <string name="send_logs">Share logs</string>
     <string name="source_code">Source code</string>
     <string name="license">License</string>
     <string name="credits_and_licenses">Credits and third-party licenses</string>
@@ -152,7 +152,6 @@ along with SuperFreezZ.  If not, see <http://www.gnu.org/licenses/>.
     <string name="user_apps">User apps</string>
     <string name="if_you_like_this_app">If you like this app…</string>
     <string name="plz_help_translating">…please help translating it.</string>
-    <string name="plz_donate">…please be a hero and donate.</string>
     <string name="changed_freeze_mode">Changed freeze mode</string>
     <string name="version_abbrev">v</string>
     <string name="freeze_question">Freeze this app?</string>

@@ -117,7 +117,6 @@ along with SuperFreezZ.  If not, see <http://www.gnu.org/licenses/>.
     <string name="pref_title_standard_freeze_mode_system">Modo de congelación estándar (aplicaciones del sistema)</string>
     <string name="accessibility_service_dialog_message">Absolute Zero necesita el servicio de accesibilidad para automatizar la congelación. \n \nPor favor seleccione Absolute Zero, luego habilite el acceso.</string>
     <string name="power_button_hint">Sugerencia: pulsa el botón de encendido para abortar el proceso de congelación</string>
-    <string name="plz_donate">...por favor sea un héroe y done.</string>
     <string name="if_you_like_this_app">Si le gusta esta aplicación…</string>
     <string name="accessibility_service">Servicio de accesibilidad</string>
     <string name="select_enable_toast">Por favor seleccione Absolute Zero, luego abilite el acceso</string>

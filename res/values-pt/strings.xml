@@ -104,7 +104,6 @@
 \n• Aplicações não confiáveis (que não quer executar em segundo plano)
 \n• Aplicações que raramente utiliza
 \n• Aplicações incómodas</string>
-    <string name="plz_donate">… por favor, seja um herói e faça um donativo.</string>
     <string name="plz_help_translating">… por favor, ajude a traduzi-la.</string>
     <string name="sort_last_time_used_explanation">Talvez possa desinstalar algumas das aplicações no topo desta lista (porque não as usou durante muito tempo)\?</string>
     <string name="freeze_manually_no">Não quero fazer isto</string>

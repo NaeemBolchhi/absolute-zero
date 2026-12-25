@@ -20,6 +20,12 @@ android {
         versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
         versionName appConfig.getProperty('versionName').trim()
         resValue 'string', 'app_name', 'Absolute Zero'
+
+        // Repository link, from variables GitHub Actions sets; empty for local builds
+        def server = System.getenv('GITHUB_SERVER_URL')
+        def repository = System.getenv('GITHUB_REPOSITORY')
+        def sourceUrl = server && repository ? "${server}/${repository}" : ''
+        buildConfigField 'String', 'SOURCE_URL', "\"${sourceUrl}\""
     }
 
     buildFeatures {

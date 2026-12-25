@@ -90,7 +90,6 @@
     <string name="accessibility_service">輔助服務</string>
     <string name="freeze_manually_no">我不想這樣做</string>
     <string name="pref_summary_appslist_show_special">預設會隱藏啟動器、Absolute Zero 本身和系統應用程式。</string>
-    <string name="plz_donate">…請捐款支持。</string>
     <string name="freeze_question">要凍結此應用程式嗎？</string>
     <string name="cant_freeze">此應用程式似乎未能凍結。</string>
     <string name="warning_long_2">該凍結的應用程式範例：

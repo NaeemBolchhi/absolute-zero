@@ -20,14 +20,9 @@
 	<PreferenceCategory app:title="@string/pref_header_about" app:iconSpaceReserved="false">
 		<Preference app:key="view_intro_again" app:title="@string/view_intro_again" app:iconSpaceReserved="false" />
 		<Preference app:key="send_logs" app:title="@string/send_logs" app:iconSpaceReserved="false" />
-		<Preference app:title="@string/original_project" app:iconSpaceReserved="false">
-			<intent android:action="android.intent.action.VIEW" android:data="https://gitlab.com/SuperFreezZ/SuperFreezZ" />
-		</Preference>
-		<Preference app:title="@string/license" app:summary="GPL-3.0-or-later · © SuperFreezZ contributors" app:iconSpaceReserved="false">
+		<Preference app:key="source_code" app:title="@string/source_code" app:iconSpaceReserved="false" />
+		<Preference app:title="@string/license" app:summary="GPL-3.0-or-later" app:iconSpaceReserved="false">
 			<intent android:action="android.intent.action.VIEW" android:data="https://www.gnu.org/licenses/gpl-3.0.html" />
-		</Preference>
-		<Preference app:title="@string/plz_donate" app:summary="Hocuri (original author)" app:iconSpaceReserved="false">
-			<intent android:action="android.intent.action.VIEW" android:data="https://liberapay.com/Hocuri/donate" />
 		</Preference>
 	</PreferenceCategory>
 </PreferenceScreen>

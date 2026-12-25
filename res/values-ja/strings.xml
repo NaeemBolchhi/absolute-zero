@@ -93,7 +93,6 @@
 \nAbsolute Zero はユーザー補助機能を使って「強制終了」「OK」「戻る」をタップします。これらのボタンの表示状態を知るために、ウィンドウを取得してアクションを観察する必要があります。
 \n
 \nユーザー補助機能は、凍結後にスクリーンをロックするためにも利用されます。</string>
-    <string name="plz_donate">…寄付をしてヒーローになりましょう。</string>
     <string name="plz_help_translating">…翻訳にご協力ください。</string>
     <string name="sort_last_time_used_explanation">長期間使用していないアプリをリストからアンインストールできます。</string>
     <string name="freeze_question">このアプリを凍結しますか？</string>
