@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:id="@+id/coordinator"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent">
+
+	<com.google.android.material.appbar.AppBarLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		app:liftOnScroll="true">
+
+		<com.google.android.material.appbar.MaterialToolbar
+			android:id="@+id/toolbar"
+			android:layout_width="match_parent"
+			android:layout_height="?attr/actionBarSize"
+			app:title="@string/app_name"
+			app:menu="@menu/main" />
+
+		<com.google.android.material.textfield.TextInputLayout
+			style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginHorizontal="16dp"
+			app:hintEnabled="false"
+			app:startIconDrawable="@drawable/ic_search"
+			app:endIconMode="clear_text"
+			app:boxCornerRadiusTopStart="28dp"
+			app:boxCornerRadiusTopEnd="28dp"
+			app:boxCornerRadiusBottomStart="28dp"
+			app:boxCornerRadiusBottomEnd="28dp">
+
+			<com.google.android.material.textfield.TextInputEditText
+				android:id="@+id/search"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:hint="@string/msg_search_help"
+				android:imeOptions="actionSearch"
+				android:inputType="text" />
+		</com.google.android.material.textfield.TextInputLayout>
+
+		<HorizontalScrollView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:paddingHorizontal="16dp"
+			android:clipToPadding="false"
+			android:scrollbars="none">
+
+			<com.google.android.material.chip.ChipGroup
+				android:id="@+id/filters"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				app:singleLine="true"
+				app:singleSelection="true"
+				app:selectionRequired="true">
+
+				<com.google.android.material.chip.Chip
+					style="@style/Widget.Material3.Chip.Filter"
+					android:id="@+id/chipAll"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:checked="true"
+					android:text="@string/filter_all" />
+
+				<com.google.android.material.chip.Chip
+					style="@style/Widget.Material3.Chip.Filter"
+					android:id="@+id/chipPending"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="@string/filter_pending" />
+
+				<com.google.android.material.chip.Chip
+					style="@style/Widget.Material3.Chip.Filter"
+					android:id="@+id/chipAlways"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="@string/mode_always" />
+
+				<com.google.android.material.chip.Chip
+					style="@style/Widget.Material3.Chip.Filter"
+					android:id="@+id/chipSmart"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="@string/mode_smart" />
+
+				<com.google.android.material.chip.Chip
+					style="@style/Widget.Material3.Chip.Filter"
+					android:id="@+id/chipNever"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="@string/mode_never" />
+			</com.google.android.material.chip.ChipGroup>
+		</HorizontalScrollView>
+
+		<com.google.android.material.progressindicator.LinearProgressIndicator
+			android:id="@+id/progress"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:indeterminate="true" />
+	</com.google.android.material.appbar.AppBarLayout>
+
+	<androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+		android:id="@+id/swiperefresh"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+		<androidx.recyclerview.widget.RecyclerView
+			android:id="@+id/list"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:clipToPadding="false"
+			android:paddingBottom="96dp" />
+	</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+	<com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+		android:id="@+id/fab"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_gravity="bottom|end"
+		android:layout_margin="16dp"
+		android:text="@string/freeze_shortcut_label"
+		app:icon="@drawable/ic_freeze" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

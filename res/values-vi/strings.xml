@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cant_freeze">Có vẻ là ứng dụng này không thể được đóng băng.</string>
+    <string name="plz_decide">Vui lòng chọn \'Có\' hoặc \'Không\'</string>
+    <string name="accessibility_service">Dịch vụ hỗ trợ tiếp cận</string>
+    <string name="accessibility_service_dialog_message">Absolute Zero cần dịch vụ hỗ trợ tiếp cận để tự động hoá việc đóng băng. \n \nVui lòng chọn Absolute Zero, sau đó bật quyền truy cập.</string>
+    <string name="select_enable_toast">Vui lòng chọn Absolute Zero, sau đó bật quyền truy cập</string>
+    <string name="currently_inactive_in_brackets">(không hoạt động)</string>
+    <string name="warning_long_2">Ví dụ về các ứng dụng xứng đáng được đóng băng:
+\n
+\n• Các ứng dụng không được tin cậy (mà bạn không muốn chúng chạy trong nền)
+\n• Các ứng dụng bạn hiếm khi sử dụng
+\n• Các ứng dụng gây phiền nhiễu</string>
+    <string name="warning_long_1">Việc dừng/đóng băng ứng dụng thường xuyên có thể sẽ gây hao pin NHANH HƠN, vì việc \"rã đông\" có tiêu tốn pin.
+\n
+\nĐây cũng là vấn đề của các ứng dụng tương tự khác như Greenify và \"ứng dụng tiết kiệm pin\" (tuy nhiên chúng không cảnh báo bạn về điều này).</string>
+    <string name="warning">Cảnh báo</string>
+    <string name="power_button_hint">Gợi ý: Nhấn nút nguồn để huỷ quá trình đóng băng</string>
+    <string name="freeze_question">Đóng băng ứng dụng này\?</string>
+    <string name="version_abbrev">v</string>
+    <string name="changed_freeze_mode">Đã đổi chế độ đóng băng</string>
+    <string name="plz_donate">…hãy làm một người hùng và ủng hộ.</string>
+    <string name="plz_help_translating">…thì hãy vui lòng giúp phiên dịch nó.</string>
+    <string name="if_you_like_this_app">Nếu bạn thích ứng dụng này…</string>
+    <string name="user_apps">Ứng dụng người dùng</string>
+    <string name="system_apps">Ứng dụng hệ thống</string>
+    <string name="other_apps">Ứng dụng khác</string>
+    <string name="sort_last_time_used_explanation">Cỏ lẽ bạn có thể gỡ cài đặt một số ứng dụng ở đầu danh sách (vì bạn đã không sử dụng chúng sau thời gian dài)\?</string>
+    <string name="pref_intelligentfreeze_freeze_fdroid_sum">Các ứng dụng từ F-Droid thường không chạy ngầm nhiều đến thế đâu.</string>
+    <string name="pref_intelligentfreeze_freeze_fdroid">THÔNG MINH: Đóng băng các ứng dụng từ F-Droid</string>
+    <string name="used_recently_and_frozen">Đã sử dụng gần đây &amp; đã đóng băng</string>
+    <string name="fdroid_app_not_pending_freeze">Ứng dụng từ F-Droid</string>
+    <string name="not_available">Không có sẵn</string>
+    <string name="sort_by">Sắp xếp theo</string>
+    <string name="intro_header_automaticfreezing">tự động đóng băng</string>
+    <string name="intro_header_modes">các chế độ</string>
+    <string name="intro_header_welcome">chào mừng đến</string>
+    <string name="already_frozen">Đã đóng băng</string>
+    <string name="credits_and_licenses">Ghi nhận và giấy phép bên thứ ba</string>
+    <string name="license">Giấy phép</string>
+    <string name="source_code">Mã nguồn</string>
+    <string name="send_logs">Gửi nhật ký</string>
+    <string name="report">Báo cáo vấn đề, yêu cầu tính năng,…</string>
+    <string name="sf_crashed">Absolute Zero đã dừng đột ngột. Vui lòng gửi báo cáo nếu bạn chưa làm vậy.</string>
+    <string name="share_logs">Chia sẻ nhật ký bằng…</string>
+    <string name="logs_copied">Đã sao chép nhật ký vào bộ nhớ tạm.</string>
+    <string name="view_intro_again">Xem lại giới thiệu</string>
+    <string name="info">Thông tin</string>
+    <string name="links">Liên kết</string>
+    <string name="problems">Vấn đề</string>
+    <string name="freeze_on_screen_off_sum">Bạn sẽ cần phải tắt \'Nút nguồn khoá ngay lập tức\' trong cài đặt thiết bị</string>
+    <string name="freeze_on_screen_off_title">Đóng băng khi màn hình tắt</string>
+    <string name="freeze_apps_now">Đóng băng ứng dụng ngay</string>
+    <string name="pref_header_appslist_summary">Hiện ứng dụng đặc biệt, chế độ đóng băng tiêu chuẩn</string>
+    <string name="pref_header_about_summary">Các liên kết hữu ích, gửi nhật ký</string>
+    <string name="pref_header_freezing_summary">Tuỳ chỉnh các ứng dụng nào được đóng băng và cách đóng băng</string>
+    <string name="sort">Sắp xếp</string>
+    <string name="settings">Cài đặt</string>
+    <string name="create_freeze_shortcut">Tạo lối tắt đóng băng</string>
+    <string name="pref_summary_appslist_show_special">Launcher, bản thân Absolute Zero và các ứng dụng hệ thống được ẩn theo mặc định.</string>
+    <string name="pref_intelligentfreeze_delay">THÔNG MINH: Đóng băng sau… (ngày)</string>
+    <string name="appslist_show_special">Hiện ứng dụng đặc biệt trong danh sách</string>
+    <string name="pref_header_freezing">Đóng băng ứng dụng</string>
+    <string name="pref_header_about">Giới thiệu</string>
+    <string name="pref_title_standard_freeze_mode_system">Chế độ đóng băng tiêu chuẩn (ứng dụng hệ thống)</string>
+    <string name="pref_title_standard_freeze_mode">Chế độ đóng băng tiêu chuẩn (ứng dụng người dùng)</string>
+    <string name="pref_header_appslist">Danh sách ứng dụng</string>
+    <string name="title_activity_settings">Cài đặt</string>
+    <string name="freeze_manually_no">Tôi không muốn làm việc này</string>
+    <string name="Press_forcestop_ok_back">Đóng băng ứng dụng bằng cách nhấn \"BUỘC DỪNG\", \"OK\", và sau đó là \"Quay lại\".</string>
+    <string name="freeze_manually">Đóng băng thủ công</string>
+    <string name="intro_auto_freeze_explanation">ĐÓNG BĂNG THÔNG MINH sẽ đóng băng ứng dụng chỉ khi nó đã không được sử dụng sau một thời gian (Theo mặc định là 7 ngày). Thêm nữa, các ứng dụng từ F-Droid sẽ không bị đóng băng.</string>
+    <string name="intro_auto_freeze_title">Chế độ đóng băng: THÔNG MINH</string>
+    <string name="intro_never_freeze_explanation">KHÔNG BAO GIỜ ĐÓNG BĂNG sẽ - tắt đóng băng và không bao giờ đóng băng ứng dụng.</string>
+    <string name="intro_never_freeze_title">Chế độ đóng băng: KHÔNG BAO GIỜ ĐÓNG BĂNG</string>
+    <string name="intro_always_freeze_explanation">Có 3 chế độ đóng băng. Bạn có thể chọn một chế độ cho mỗi ứng dụng. LUÔN ĐÓNG BĂNG sẽ đóng băng ứng dụng tại bất kỳ trường hợp nào.</string>
+    <string name="intro_always_freeze_title">Chế độ đóng băng: LUÔN ĐÓNG BĂNG</string>
+    <string name="no">Không</string>
+    <string name="yes">Có</string>
+    <string name="accessibility_arguments_no">Bạn sẽ phải nhấn \"BUỘC DỪNG\", \"OK\" và \"Quay lại\" theo cách thủ công để đóng băng ứng dụng. \nĐể cho: \n• Các thiết bị chậm \n• Giải quyết lo ngại về sự bảo mật \n• Không đăng ký Absolute Zero làm dịch vụ hỗ trợ truy cập</string>
+    <string name="accessibility_arguments_yes">Để: \n• Dễ sử dụng \n• Đóng băng nhiều ứng dụng</string>
+    <string name="automate_the_freezing_of_apps">Tự động hoá việc đóng băng ứng dụng\?</string>
+    <string name="usagestats_not_enabled">Bạn đã không cấp quyền truy cập dữ liệu sử dụng ứng dụng.</string>
+    <string name="enable">Bật</string>
+    <string name="usatestats_explanation">Quyền truy cập dữ liệu sử dụng ứng dụng làm cho Absolute Zero có thể đóng băng các ứng dụng chỉ khi bạn không sử dụng chúng sau một thời gian (ĐÓNG BĂNG THÔNG MINH).</string>
+    <string name="usagestats_access">Quyền truy cập dữ liệu sử dụng ứng dụng</string>
+    <string name="all_apps">TẤT CẢ ỨNG DỤNG</string>
+    <string name="no_apps_pending_freeze">[KHÔNG CÓ ỨNG DỤNG NÀO ĐANG CHỜ ĐÓNG BĂNG]</string>
+    <string name="used_recently">Đã sử dụng gần đây</string>
+    <string name="freeze_off">Đã tắt đóng băng</string>
+    <string name="frozen">Đã đóng băng</string>
+    <string name="pending_freeze">Đang chờ đóng băng</string>
+    <string name="freeze_this_app_if_it_has_not_been_used_for_a_longer_time">Đóng băng ứng dụng này nếu nó chưa được sử dụng trong thời gian dài.</string>
+    <string name="do_never_freeze_this_app">Không bao giờ đóng băng ứng dụng này</string>
+    <string name="always_freeze_this_app">Luôn đóng băng ứng dụng này</string>
+    <string name="icon">Biểu tượng</string>
+    <string name="undo">Hoàn tác</string>
+    <string name="NothingToFreeze">Không có gì để đóng băng</string>
+    <string name="freeze_shortcut_label_screen_off">Màn hình tắt</string>
+    <string name="freeze_shortcut_label">Đóng băng</string>
+    <string name="accessibility_service_description">Việc bật tuỳ chọn này cho phép bạn tự động đóng băng các ứng dụng.
+\n
+\nLợi ích:
+\n• Không cần người dùng tương tác: Nhanh hơn. Không cần phải biết cách làm.
+\n• Những người dùng bị tắt có thể sử dụng lối tắt đóng băng (ví dụ là qua nhận dạng giọng nói), tự động đóng băng các ứng dụng.
+\n
+\nAbsolute Zero sử dụng dịch vụ hỗ trợ truy cập khi nhấn \"BUỘC DỪNG\", \"OK\", và \"Quay lại\". Việc lấy nội dung cửa sổ là để tìm các nút này, và việc quan sát các hành động được cần đến để biết khi nào chúng xuất hiện.
+\n
+\nDịch vụ hỗ trợ tiếp cận cũng có thể được sử dụng để khoá màn hình sau khi đóng băng ở các phiên bản Android mới hơn.</string>
+    <string name="share_exception">Lỗi không mong đợi. Báo cáo bằng…</string>
+    <string name="msg_search_help">Tìm kiếm…</string>
+    <string name="msg_search">Tìm kiếm</string>
+</resources>

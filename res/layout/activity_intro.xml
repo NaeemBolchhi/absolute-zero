@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:orientation="vertical"
+	android:padding="24dp">
+
+	<ViewFlipper
+		android:id="@+id/pages"
+		android:layout_width="match_parent"
+		android:layout_height="0dp"
+		android:layout_weight="1">
+
+		<ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+			<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+				<ImageView android:layout_width="96dp" android:layout_height="96dp" android:layout_marginTop="48dp" android:src="@mipmap/ic_launcher" android:importantForAccessibility="no" />
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="32dp" android:text="@string/intro_header_welcome" android:textAppearance="?attr/textAppearanceTitleLarge" />
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_name" android:textAppearance="?attr/textAppearanceDisplaySmall" />
+			</LinearLayout>
+		</ScrollView>
+
+		<ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+			<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/warning" android:textAppearance="?attr/textAppearanceHeadlineMedium" />
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/warning_long_1" android:textAppearance="?attr/textAppearanceBodyLarge" />
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/warning_long_2" android:textAppearance="?attr/textAppearanceBodyLarge" />
+			</LinearLayout>
+		</ScrollView>
+
+		<ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+			<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/intro_always_freeze_title" android:textAppearance="?attr/textAppearanceTitleMedium" />
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/intro_always_freeze_explanation" />
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/intro_auto_freeze_title" android:textAppearance="?attr/textAppearanceTitleMedium" />
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/intro_auto_freeze_explanation" />
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/intro_never_freeze_title" android:textAppearance="?attr/textAppearanceTitleMedium" />
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/intro_never_freeze_explanation" />
+			</LinearLayout>
+		</ScrollView>
+
+		<ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+			<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/automate_the_freezing_of_apps" android:textAppearance="?attr/textAppearanceHeadlineMedium" />
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/accessibility_arguments_yes" />
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/accessibility_arguments_no" />
+				<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/restricted_settings_hint" android:textColor="?attr/colorOnSurfaceVariant" />
+				<com.google.android.material.button.MaterialButton android:id="@+id/accessibilityYes" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/yes" />
+				<com.google.android.material.button.MaterialButton android:id="@+id/accessibilityNo" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/no" />
+			</LinearLayout>
+		</ScrollView>
+	</ViewFlipper>
+
+	<com.google.android.material.button.MaterialButton
+		android:id="@+id/next"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_gravity="end"
+		android:text="@string/next" />
+</LinearLayout>

@@ -1,0 +1,94 @@
+plugins {
+    id 'com.android.application' version '8.5.2'
+    id 'org.jetbrains.kotlin.android' version '1.9.24'
+}
+
+apply from: 'gradle/launcher-icons.gradle'
+
+def appConfig = new Properties()
+file('config/app.properties').withInputStream { appConfig.load(it) }
+
+android {
+    namespace 'nb.absolute.zero'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'nb.absolute.zero'
+        minSdk 23
+        targetSdk 34
+        // GitHub Actions run number; 1 for local builds
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+        versionName appConfig.getProperty('versionName').trim()
+        resValue 'string', 'app_name', 'Absolute Zero'
+    }
+
+    buildFeatures {
+        buildConfig true
+        aidl true
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src']
+            aidl.srcDirs = ['src']
+            res.srcDirs = ['res']
+            assets.srcDirs = ['assets']
+        }
+        test { java.srcDirs = ['test'] }
+    }
+
+    signingConfigs {
+        release {
+            if (System.getenv('KEYSTORE_FILE')) {
+                storeFile file(System.getenv('KEYSTORE_FILE'))
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def icons = tasks.register("generate${variant.name.capitalize()}LauncherIcons", GenerateLauncherIcons) {
+            iconDir.set(layout.projectDirectory.dir('config/icon'))
+        }
+        variant.sources.res.addGeneratedSourceDirectory(icons, { it.outputDir })
+    }
+}
+
+dependencies {
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.activity:activity-ktx:1.9.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.preference:preference-ktx:1.2.1'
+    implementation 'androidx.coordinatorlayout:coordinatorlayout:1.2.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
+    implementation 'eu.chainfire:libsuperuser:1.1.1'
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+    testImplementation 'junit:junit:4.13.2'
+}

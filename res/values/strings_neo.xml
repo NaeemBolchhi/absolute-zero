@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="mode_always">Always</string>
+	<string name="mode_smart">Smart</string>
+	<string name="mode_never">Never</string>
+	<string name="filter_all">All</string>
+	<string name="filter_pending">Pending</string>
+	<string name="freeze_count">Freeze %1$d</string>
+	<string name="next">Next</string>
+	<string name="original_project">Original project: SuperFreezZ by Hocuri</string>
+	<string name="restricted_settings_hint">On Android 13 or later, a sideloaded app may be blocked here. If so, open its App info, tap the ⋮ menu and choose \"Allow restricted settings\".</string>
+</resources>

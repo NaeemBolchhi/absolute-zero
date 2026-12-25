@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto">
+
+	<PreferenceCategory app:title="@string/pref_header_freezing" app:iconSpaceReserved="false">
+		<SwitchPreferenceCompat app:key="use_shizuku" app:title="@string/shizuku_title" app:summary="@string/shizuku_summary" app:defaultValue="false" app:iconSpaceReserved="false" />
+		<SwitchPreferenceCompat app:key="use_accessibility_service" app:title="@string/automate_the_freezing_of_apps" app:defaultValue="true" app:iconSpaceReserved="false" />
+		<SwitchPreferenceCompat app:key="freeze_on_screen_off" app:title="@string/freeze_on_screen_off_title" app:summary="@string/freeze_on_screen_off_sum" app:defaultValue="false" app:dependency="use_accessibility_service" app:iconSpaceReserved="false" />
+		<SwitchPreferenceCompat app:key="use_usagestats" app:title="@string/usagestats_access" app:summary="@string/usatestats_explanation" app:defaultValue="true" app:iconSpaceReserved="false" />
+		<EditTextPreference app:key="autofreeze_delay" app:title="@string/pref_intelligentfreeze_delay" app:defaultValue="7" app:dependency="use_usagestats" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+		<SwitchPreferenceCompat app:key="autofreeze_freeze_fdroid" app:title="@string/pref_intelligentfreeze_freeze_fdroid" app:summary="@string/pref_intelligentfreeze_freeze_fdroid_sum" app:defaultValue="false" app:dependency="use_usagestats" app:iconSpaceReserved="false" />
+	</PreferenceCategory>
+
+	<PreferenceCategory app:title="@string/pref_header_appslist" app:iconSpaceReserved="false">
+		<MultiSelectListPreference app:key="appslist_show_special" app:title="@string/appslist_show_special" app:entries="@array/appslist_show_special_titles" app:entryValues="@array/appslist_show_special_values" app:summary="@string/pref_summary_appslist_show_special" app:iconSpaceReserved="false" />
+		<ListPreference app:key="standard_freeze_mode" app:title="@string/pref_title_standard_freeze_mode" app:defaultValue="2" app:entries="@array/standard_freeze_mode_titles" app:entryValues="@array/standard_freeze_mode_values" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+		<ListPreference app:key="standard_freeze_mode_system" app:title="@string/pref_title_standard_freeze_mode_system" app:defaultValue="1" app:entries="@array/standard_freeze_mode_titles" app:entryValues="@array/standard_freeze_mode_values" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+	</PreferenceCategory>
+
+	<PreferenceCategory app:title="@string/pref_header_about" app:iconSpaceReserved="false">
+		<Preference app:key="view_intro_again" app:title="@string/view_intro_again" app:iconSpaceReserved="false" />
+		<Preference app:key="send_logs" app:title="@string/send_logs" app:iconSpaceReserved="false" />
+		<Preference app:title="@string/original_project" app:iconSpaceReserved="false">
+			<intent android:action="android.intent.action.VIEW" android:data="https://gitlab.com/SuperFreezZ/SuperFreezZ" />
+		</Preference>
+		<Preference app:title="@string/license" app:summary="GPL-3.0-or-later · © SuperFreezZ contributors" app:iconSpaceReserved="false">
+			<intent android:action="android.intent.action.VIEW" android:data="https://www.gnu.org/licenses/gpl-3.0.html" />
+		</Preference>
+		<Preference app:title="@string/plz_donate" app:summary="Hocuri (original author)" app:iconSpaceReserved="false">
+			<intent android:action="android.intent.action.VIEW" android:data="https://liberapay.com/Hocuri/donate" />
+		</Preference>
+	</PreferenceCategory>
+</PreferenceScreen>

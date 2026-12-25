@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="msg_search">검색</string>
+    <string name="msg_search_help">검색하기…</string>
+    <string name="share_exception">알 수 없는 오류입니다. 다음 방법으로 제보해주세요…</string>
+    <string name="freeze_shortcut_label">프리즈</string>
+    <string name="NothingToFreeze">프리즈할 앱이 없음</string>
+    <string name="undo">되돌리기</string>
+    <string name="icon">아이콘</string>
+    <string name="freeze_this_app_if_it_has_not_been_used_for_a_longer_time">오랫동안 사용하지 않은 앱 프리즈</string>
+    <string name="always_freeze_this_app">항상 이 앱을 프리즈</string>
+    <string name="do_never_freeze_this_app">이 앱을 프리즈하지 않기</string>
+    <string name="pending_freeze">프리즈 대기 중</string>
+    <string name="frozen">프리즈됨</string>
+    <string name="freeze_off">프리즈 해제</string>
+    <string name="used_recently">최근에 사용됨</string>
+    <string name="no_apps_pending_freeze">[프리즈 대기중인 앱 없음]</string>
+    <string name="all_apps">모든 앱</string>
+    <string name="enable">활성화</string>
+    <string name="automate_the_freezing_of_apps">앱의 프리즈를 자동화할까요\?</string>
+    <string name="accessibility_service_description">이 기능을 설정하면 앱을 자동으로 프리즈(중지)할 수 있습니다.
+\n
+\n장점은 다음과 같습니다.
+\n• 직접 설정할 필요가 없습니다. 어떻게 해야하는지 신경쓸 필요가 없습니다.
+\n• 이 기능을 설정하면 프리즈 바로가기를 사용할 수 있습니다.(예: 음성 인식을 통해), 모든 앱은 자동으로 프리즈됩니다.
+\n
+\n\"FORCE STOP\", \"OK\" 및 \"Back\"을 누르면 SuperFreezz는 접근성 서비스를 사용합니다. 윈도우의 콘텐츠에서 이 버튼들의 유무와 동작을 모니터링합니다.
+\n
+\n최신 안드로이드 버전에서 접근성 서비스는 프리즈 후 화면을 잠그는 데에 사용할 수 있습니다.</string>
+    <string name="usatestats_explanation">사용통계 접근은 Absolute Zero가 일정기간 동안 사용하지 않은 앱을 프리즈할 수 있게 합니다.(인텔리전트 프리즈)</string>
+    <string name="usagestats_not_enabled">사용통계 접근 권한을 허용하지 않았습니다.</string>
+    <string name="pref_header_about_summary">유용한 링크, 로그 전송</string>
+    <string name="freeze_shortcut_label_screen_off">화면 종료</string>
+    <string name="if_you_like_this_app">이 앱을 좋아한다면…</string>
+    <string name="pref_summary_appslist_show_special">기본으로 런처와 SuperFreezX, 시스템 앱은 감추어짐.</string>
+    <string name="warning">경고</string>
+    <string name="accessibility_arguments_yes">다음을 위해: \n• 더 쉬운 사용 \n• 다수의 앱 프리즈</string>
+    <string name="usagestats_access">사용통계 보기</string>
+    <string name="Press_forcestop_ok_back">\"강제 종료\", \"OK\" 그리고 \"Back\" 버튼을 눌러 앱을 프리즈함.</string>
+    <string name="used_recently_and_frozen">최근 사용 &amp; 프리징</string>
+    <string name="accessibility_service_dialog_message">Absolute Zero는 자동 프리즈를 위해 접근성 서비스가 필요합니다. \n \nAbsolute Zero를 선택하고 접근을 허용해 주세요.</string>
+    <string name="accessibility_arguments_no">앱을 프리즈하려면 \"FORCE STOP\", \"OK\" 그리고 \"Back\"을 수동으로 눌러야 합니다. \n다음의 경우: \n• 속도가 느린 디바이스 \n• 보안을 고려할 때 \n• Absolute Zero를 접근성 서비스로 등록하지 않으려 할때</string>
+    <string name="pref_header_freezing">앱 프리징</string>
+    <string name="view_intro_again">인트로 다시 보기</string>
+    <string name="user_apps">사용자 앱</string>
+    <string name="no">아니오</string>
+    <string name="info">정보</string>
+    <string name="freeze_question">이 앱을 프리즈할까요\?</string>
+    <string name="appslist_show_special">리스트에서 특별한 앱 보이기</string>
+    <string name="freeze_manually">수동 프리즈</string>
+    <string name="pref_header_appslist_summary">특수앱 표시, 표준 프리즈 모드</string>
+    <string name="freeze_apps_now">지금 앱 프리즈 하기</string>
+    <string name="version_abbrev">v</string>
+    <string name="pref_intelligentfreeze_freeze_fdroid_sum">F-Dorid앱은 대개 백그라운드 자원을 많이 사용하지 않습니다.</string>
+    <string name="cant_freeze">이 앱은 프리즈가 안되는 것으로 보입니다.</string>
+    <string name="intro_header_welcome">환영합니다</string>
+    <string name="intro_always_freeze_explanation">모든 앱은 3가지 중 하나의 프리즈 모드를 설정할 수 있음. \'항상 프리즈\'는 어떤 경우에도 앱을 프리즈함.</string>
+    <string name="freeze_on_screen_off_title">화면 꺼졌을 때 프리즈</string>
+    <string name="problems">문제</string>
+    <string name="yes">예</string>
+    <string name="source_code">소스 코드</string>
+    <string name="send_logs">로그 보내기</string>
+    <string name="fdroid_app_not_pending_freeze">F-Droid에서 설치된 앱</string>
+    <string name="changed_freeze_mode">프리즈 모드 변경</string>
+    <string name="intro_auto_freeze_title">프리즈 모드: 인텔리전트</string>
+    <string name="intro_always_freeze_title">프리즈 모드: 항상 프리즈</string>
+    <string name="sort_by">정렬</string>
+    <string name="pref_title_standard_freeze_mode">표준 프리즈 모드(사용자 앱)</string>
+    <string name="currently_inactive_in_brackets">(비활성화)</string>
+    <string name="intro_auto_freeze_explanation">인텔리전트 모드는 정의된 시간(기본 7일)동안 사용하지 않은 앱을 멈춤. F-Droid 에서 다운로드한 앱은 예외.</string>
+    <string name="not_available">사용가능하지 않음</string>
+    <string name="pref_intelligentfreeze_delay">인텔리전트: ...(일) 후 멈춤</string>
+    <string name="license">라이센스</string>
+    <string name="intro_never_freeze_explanation">\'프리즈 안함\'은 앱의 프리즈를 해제하고 프리즈를 방지함.</string>
+    <string name="intro_header_modes">모드</string>
+    <string name="system_apps">시스템 앱</string>
+    <string name="report">문제점 보고, 개선점 제안,…</string>
+    <string name="create_freeze_shortcut">프리즈 단축키 생성</string>
+    <string name="plz_donate">...과감하게 후원해 주세요.</string>
+    <string name="intro_never_freeze_title">프리즈 모드: 프리즈 안함</string>
+    <string name="other_apps">다른 앱</string>
+    <string name="links">링크</string>
+    <string name="title_activity_settings">설정</string>
+    <string name="warning_long_1">빈번하게 앱의 프리즈/해제를 반복하는 것은 배터리 소모를 빠르게 할 수 있습니다. 해제가 전력을 소모하기 때문입니다.
+\nGreenfy나 \"battery savers\"와 같은 유사한 앱도 경고하지 않다뿐이지 같은 문제를 갖고 있습니다.</string>
+    <string name="intro_header_automaticfreezing">자동 프리징</string>
+    <string name="pref_header_freezing_summary">프리즈할 앱과 방식 사용자 정의</string>
+    <string name="plz_decide">\'예\' 또는 \'아니오\'를 선택하세요</string>
+    <string name="sort">정렬</string>
+    <string name="select_enable_toast">Absolute Zero를 선택하고 접근을 허용해 주세요</string>
+    <string name="sort_last_time_used_explanation">이 리스트의 상위에 표시된 앱은 삭제하는 것이 좋을 수도 있습니다.(오랫동안 사용되지 않았기 때문에)</string>
+    <string name="settings">설정</string>
+    <string name="freeze_on_screen_off_sum">디바이스 설정에서 \'Power button instantly locks\'를 비활성화해야 함.</string>
+    <string name="sf_crashed">Absolute Zero가 멈추었습니다. 직접 종료한 것이 아니라면 리포트를 보내주세요.</string>
+    <string name="warning_long_2">프리즈가 권장되는 유형의 앱
+\n
+\n• 신뢰할 수 없는 앱(백그라운드에서 실행되기 바라지 않는 앱)
+\n• 드물게 사용하는 앱
+\n• 귀찮은 앱</string>
+    <string name="pref_header_about">이 앱에 대하여</string>
+    <string name="pref_header_appslist">앱 리스트</string>
+    <string name="already_frozen">이미 프리즈됨</string>
+    <string name="share_logs">다음 방법으로 로그 공유…</string>
+    <string name="power_button_hint">힌틔: 프리즈를 멈추려면 전원버튼을 누르세요.</string>
+    <string name="pref_title_standard_freeze_mode_system">표준 프리즈 모드(시스템 앱)</string>
+    <string name="pref_intelligentfreeze_freeze_fdroid">인텔리전트: F-Droid 앱 프리즈</string>
+    <string name="logs_copied">클립보드에 로그 복사됨</string>
+    <string name="freeze_manually_no">원하지 않음.</string>
+    <string name="accessibility_service">접근성 서비스</string>
+    <string name="plz_help_translating">...번역을 도와주세요.</string>
+</resources>

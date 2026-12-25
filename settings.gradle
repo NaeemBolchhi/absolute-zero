@@ -1,0 +1,17 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        // Only used if libsuperuser cannot be resolved from the repositories above.
+        jcenter { content { includeGroup 'eu.chainfire' } }
+    }
+}
+rootProject.name = 'AbsoluteZero'

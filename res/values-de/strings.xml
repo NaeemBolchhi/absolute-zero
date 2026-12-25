@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (c) 2018,2019 Hocuri
+  ~
+  ~ This file is part of SuperFreezZ.
+  ~
+  ~ SuperFreezZ is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ SuperFreezZ is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with SuperFreezZ.  If not, see <http://www.gnu.org/licenses/>.
+  ~
+  --><resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="msg_search">Suche</string>
+    <string name="msg_search_help">Suchen …</string>
+    <string name="share_exception">Unerwarteter Fehler. Bericht über …</string>
+    <string name="accessibility_service_description">Dies ermöglicht es Absolute Zero, automatisch Apps einzufrieren. 
+\n 
+\nVorteile: 
+\n • Der Benutzer muss es nicht selbst machen: Es ist deutlich schneller und der Benutzer muss sich nicht darum kümmern, wie das geht. 
+\n • Benutzer mit Einschränkungen müssen nur den Einfrieren-Schnellzugriff starten (zum Beispiel mittels Spracherkennung). So können Sie alle Apps automatisch einfrieren. 
+\n 
+\nAbsolute Zero benutzt die Bedienungshilfe nur, um „Beenden erzwingen“, „OK“ und „Zurück“ zu drücken. „Fensterinhalte abrufen“ ist nötig, um diese zu finden und „Ihre Aktionen beobachten“ ist nötig, um mitzubekommen, wann diese erscheinen. 
+\n 
+\nAußerdem kann Absolute Zero die Bedienungshilfe benutzen, um auf neueren Android-Versionen den Bildschirm nach dem Einfrieren zu sperren, falls Sie das wollen.</string>
+    <string name="freeze_shortcut_label">Einfrieren</string>
+    <string name="NothingToFreeze">Nichts einzufrieren</string>
+    <string name="undo">Rückgängig</string>
+    <string name="icon">Symbol</string>
+    <string name="freeze_this_app_if_it_has_not_been_used_for_a_longer_time">Diese Anwendung einfrieren, falls sie länger nicht benutzt wurde.</string>
+    <string name="always_freeze_this_app">Diese App immer einfrieren</string>
+    <string name="do_never_freeze_this_app">Diese App nie einfrieren</string>
+    <string name="pending_freeze">Einfrieren ausstehend</string>
+    <string name="frozen">Eingefroren</string>
+    <string name="freeze_off">Einfrieren aus</string>
+    <string name="used_recently">Kürzlich benutzt</string>
+    <string name="no_apps_pending_freeze">[KEINE EINZUFRIERENDEN APPS]</string>
+    <string name="all_apps">ALLE APPS</string>
+    <string name="usagestats_access">Zugriff auf Nutzungsdaten</string>
+    <string name="usatestats_explanation">Der Zugriff auf Nutzungsdaten ermöglicht es Absolute Zero, nur die Anwendungen einzufrieren, die Sie länger nicht benutzt haben (Einfrier-Modus INTELLIGENT).</string>
+    <string name="enable">Einschalten</string>
+    <string name="usagestats_not_enabled">Sie haben keinen Zugriff auf die Nutzungsdaten gewährt.</string>
+    <string name="automate_the_freezing_of_apps">Apps einfrieren automatisieren?</string>
+    <string name="accessibility_arguments_yes">• Einfacher und schneller \n• Um viele Apps einzufrieren</string>
+    <string name="accessibility_arguments_no">Sie müssen manuell „Beenden erzwingen“, „OK“ und „Zurück“ drücken, um eine App einzufrieren. \n• Für langsame Geräte \n• Bei Sicherheitsbedenken \n• Um Absolute Zero nicht als Bedienungshilfe einrichten zu müssen</string>
+    <string name="yes">Ja</string>
+    <string name="no">Nein</string>
+    <string name="intro_always_freeze_title">Einfrier-Modus: IMMER EINFRIEREN</string>
+    <string name="intro_always_freeze_explanation">Es gibt 3 Einfrier-Modi. Sie können diese für jede App einzeln auswählen. IMMER EINFRIEREN friert eine App in jedem Fall ein.</string>
+    <string name="intro_never_freeze_title">Einfriermodus: NIE EINFRIEREN</string>
+    <string name="intro_never_freeze_explanation">NIE EINFRIEREN - stellt das Einfrieren ab und friert eine App nie ein.</string>
+    <string name="intro_auto_freeze_title">Einfriermodus: INTELLIGENT</string>
+    <string name="intro_auto_freeze_explanation">INTELLIGENTES EINFRIEREN friert eine App nur dann ein, wenn sie längere Zeit nicht benutzt wurde (standardmäßig 7 Tage). Außerdem werden F-Droid Apps nicht eingefroren."</string>
+    <string name="freeze_manually">Manuelles Einfrieren</string>
+    <string name="Press_forcestop_ok_back">Um eine App einzufrieren, drücken Sie „BEENDEN ERZWINGEN“, dann „OK“ und dann „Zurück“.</string>
+    <string name="freeze_manually_no">Ich möchte das nicht tun</string>
+    <string name="title_activity_settings">Einstellungen</string>
+    <!-- Strings related to Settings -->
+    <string name="pref_header_appslist">Apps-Liste</string>
+    <string-array name="appslist_show_special_titles">
+        <item>Die Startbildschirm-App</item>
+        <item>Absolute Zero selbst</item>
+        <item>Systemapps (Android wird diese schnell wieder \"auftauen\")</item>
+    </string-array>
+    <string name="pref_title_standard_freeze_mode">Standard-Einfriermodus (Benutzer-Apps)</string>
+    <string-array name="standard_freeze_mode_titles">
+        <item>Immer einfrieren</item>
+        <item>Nie einfrieren</item>
+        <item>Intelligent</item>
+    </string-array>
+    <!-- Example settings for Data & Sync -->
+    <string name="pref_header_about">Über</string>
+    <!-- Example settings for Notifications -->
+    <string name="pref_header_freezing">Apps einfrieren</string>
+    <string name="appslist_show_special">Zusätzliche Apps in der Liste anzeigen</string>
+    <string name="pref_intelligentfreeze_delay">INTELLIGENT: Einfrieren nach… (in Tagen)</string>
+    <string name="pref_summary_appslist_show_special">Die Start-App, Absolute Zero selbst und Systemapps werden standardmäßig versteckt.</string>
+    <string name="create_freeze_shortcut">Einfrier-Schnellzugriff erstellen</string>
+    <string name="settings">Einstellungen</string>
+    <string name="sort">Sortieren</string>
+    <string name="pref_header_freezing_summary">Wann welche Apps eingefroren werden</string>
+    <string name="pref_header_about_summary">Nützliche Links, Logs versenden</string>
+    <string name="pref_header_appslist_summary">Zusätzliche Apps anzeigen, Standard-Einfriermodus</string>
+    <string name="freeze_apps_now">Apps jetzt einfrieren</string>
+    <string name="freeze_on_screen_off_title">Einfrieren, wenn der Bildschirm ausgeht</string>
+    <string name="freeze_on_screen_off_sum">Sie müssen „Ein-/Austaste sperrt sofort“ in den Geräteeinstellungen ausschalten</string>
+    <string name="problems">Probleme</string>
+    <string name="links">Links</string>
+    <string name="info">Info</string>
+    <string name="view_intro_again">Einführung erneut anzeigen</string>
+    <string name="logs_copied">Log-Daten wurden in die Zwischenablage kopiert.</string>
+    <string name="share_logs">Logs teilen über…</string>
+    <string name="sf_crashed">Absolute Zero ist abgestürzt. Bitte senden Sie einen Bericht, falls Sie es nicht bereits getan haben.</string>
+    <string name="report">Ein Problem melden, ein Feature vorschlagen, …</string>
+    <string name="send_logs">Logs teilen</string>
+    <string name="source_code">Quellcode</string>
+    <string name="license">Lizenz</string>
+    <string name="credits_and_licenses">Danksagungen und Lizenzen Dritter</string>
+    <string name="already_frozen">Bereits eingefroren</string>
+    <string-array name="sortmodes">
+        <item>Name</item>
+        <item>Einfriermodus</item>
+        <item>Lange nicht benutzte Apps zuerst</item>
+        <item>Nutzer/System</item>
+    </string-array>
+    <string name="intro_header_welcome">willkommen bei</string>
+    <string name="intro_header_modes">Modi</string>
+    <string name="intro_header_automaticfreezing">Automatisches Einfrieren</string>
+    <string name="warning_long_1">Apps oft einzufrieren, führt wahrscheinlich zu HÖHEREM Stromverbrauch, weil das „Auftauen“ Strom verbraucht.
+\n
+\nDas ist auch ein Problem mit anderen ähnlichen Apps wie Greenify und „Batteriesparer-Apps“ (nur dass diese dich nicht davor warnen).</string>
+    <string name="currently_inactive_in_brackets">(inaktiv)</string>
+    <string name="freeze_shortcut_label_screen_off">Bildschirm aus</string>
+    <string name="warning_long_2">Beispiele für Apps, die es verdienen, eingefroren zu werden:
+\n
+\n• Nicht vertrauenswürdige Apps (die nicht im Hintergrund laufen sollen)
+\n• Apps, die Sie selten verwenden
+\n• Nervende Apps</string>
+    <string name="power_button_hint">Tipp: Drücken Sie die Power-Taste, um den Einfriervorgang abzubrechen</string>
+    <string name="plz_help_translating">…bitte helfen Sie, sie zu übersetzen.</string>
+    <string name="if_you_like_this_app">Wenn Sie diese App mögen…</string>
+    <string name="user_apps">Benutzer-Apps</string>
+    <string name="pref_intelligentfreeze_freeze_fdroid_sum">F-Droid-Apps laufen normalerweise nicht so oft im Hintergrund.</string>
+    <string name="pref_intelligentfreeze_freeze_fdroid">INTELLIGENT: F-Droid apps einfrieren</string>
+    <string name="used_recently_and_frozen">Kürzlich benutzt &amp; eingefroren</string>
+    <string name="not_available">Nicht verfügbar</string>
+    <string name="sort_by">Sortieren nach</string>
+    <string name="pref_title_standard_freeze_mode_system">Standard-Einfrier-Modus (System-Apps)</string>
+    <string name="freeze_question">Diese App einfrieren\?</string>
+    <string name="other_apps">Andere Apps</string>
+    <string name="sort_last_time_used_explanation">Vielleicht können Sie einige der Apps oben in dieser Liste deinstallieren (weil Sie diese nicht mehr benutzen)\?</string>
+    <string name="system_apps">System-Apps</string>
+    <string name="fdroid_app_not_pending_freeze">F-Droid App</string>
+    <string name="version_abbrev">v</string>
+    <string name="plz_donate">…bitte seien Sie ein Held und spenden Sie.</string>
+    <string name="changed_freeze_mode">Einfrier-modus geändert</string>
+    <string name="accessibility_service">Bedienungshilfe</string>
+    <string name="accessibility_service_dialog_message">Absolute Zero benötigt die Bedienungshilfe, um das Einfrieren zu automatisieren. \n \nBitte Absolute Zero auswählen, dann Zugriff gewähren.</string>
+    <string name="warning">Warnung</string>
+    <string name="select_enable_toast">Bitte Absolute Zero auswählen, dann Zugriff gewähren</string>
+    <string name="plz_decide">Bitte wählen Sie \'ja\' oder \'nein\' aus</string>
+    <string name="cant_freeze">Diese App kann anscheinend nicht eingefroren werden.</string>
+</resources>

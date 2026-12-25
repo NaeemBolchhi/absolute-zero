@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+Copyright (c) 2018,2019 Hocuri
+
+This file is part of SuperFreezZ.
+
+SuperFreezZ is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+SuperFreezZ is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with SuperFreezZ.  If not, see <http://www.gnu.org/licenses/>.
+-->
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools">
+
+	<uses-permission android:name="android.permission.DISABLE_KEYGUARD" />
+	<!-- The app lists every installed app, so it needs full package visibility. -->
+	<uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+		tools:ignore="QueryAllPackagesPermission" />
+	<uses-permission android:name="android.permission.WAKE_LOCK" />
+
+	<uses-permission android:name="android.permission.WRITE_SETTINGS"
+		tools:ignore="ProtectedPermissions" />
+
+	<uses-permission
+		android:name="android.permission.PACKAGE_USAGE_STATS"
+		tools:ignore="ProtectedPermissions"/>
+
+	<uses-permission
+		android:name="com.android.launcher.permission.INSTALL_SHORTCUT"/>
+
+	<application
+		android:name=".MyApplication"
+		android:allowBackup="true"
+		android:icon="@mipmap/ic_launcher"
+		android:roundIcon="@mipmap/ic_launcher_round"
+		android:label="@string/app_name"
+		android:theme="@style/AppTheme"
+		tools:ignore="AllowBackup,GoogleAppIndexingWarning">
+		<activity
+			android:name=".userInterface.mainActivity.MainActivity"
+			android:exported="true"
+			android:label="@string/app_name"
+			android:launchMode="singleTask"
+			android:theme="@style/AppTheme">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN"/>
+
+				<category android:name="android.intent.category.LAUNCHER"/>
+			</intent-filter>
+			<meta-data
+				android:name="android.app.shortcuts"
+				android:resource="@xml/shortcuts"/>
+		</activity>
+		<activity
+			android:name=".userInterface.FreezeShortcutActivity"
+			android:exported="true"
+			android:keepScreenOn="true"
+			android:theme="@style/Theme.Invisible">
+			<intent-filter>
+				<action android:name="android.intent.action.CREATE_SHORTCUT"/>
+
+				<category android:name="android.intent.category.DEFAULT"/>
+			</intent-filter>
+			<intent-filter>
+				<action android:name="${applicationId}.FREEZE"/>
+			</intent-filter>
+		</activity>
+		<activity
+			android:name=".userInterface.intro.IntroActivity"
+			android:exported="false"
+			android:label="@string/app_name"/>
+
+		<service
+			android:name=".backend.FreezerService"
+			android:exported="true"
+			android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+			<intent-filter>
+				<action android:name="android.accessibilityservice.AccessibilityService"/>
+			</intent-filter>
+
+			<meta-data
+			android:name="android.accessibilityservice"
+				android:resource="@xml/accessibility_service"/>
+		</service>
+
+
+		<activity
+			android:name=".userInterface.settingsActivity.SettingsActivity"
+			android:exported="true"
+			android:label="@string/title_activity_settings"
+			android:parentActivityName=".userInterface.mainActivity.MainActivity"
+			tools:ignore="UnusedAttribute">
+			<meta-data
+				android:name="android.support.PARENT_ACTIVITY"
+				android:value="nb.absolute.zero.userInterface.mainActivity.MainActivity"/>
+			<intent-filter>
+				<action android:name="android.intent.action.APPLICATION_PREFERENCES"/>
+			</intent-filter>
+		</activity>
+		<provider
+			android:name="rikka.shizuku.ShizukuProvider"
+			android:authorities="${applicationId}.shizuku"
+			android:enabled="true"
+			android:exported="true"
+			android:multiprocess="false"
+			android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+
+	</application>
+
+</manifest>

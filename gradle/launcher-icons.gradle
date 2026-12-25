@@ -1,0 +1,96 @@
+import java.awt.RenderingHints
+import java.awt.geom.Ellipse2D
+import java.awt.geom.RoundRectangle2D
+import java.awt.image.BufferedImage
+import javax.imageio.ImageIO
+
+/** Turns the three layers in config/icon into Android launcher icon resources. */
+abstract class GenerateLauncherIcons extends DefaultTask {
+    @InputDirectory
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract DirectoryProperty getIconDir()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+
+    @TaskAction
+    void generate() {
+        def out = outputDir.get().asFile
+        project.delete(out)
+
+        def layers = ['foreground', 'background', 'monochrome'].collectEntries { name ->
+            def file = new File(iconDir.get().asFile, "${name}.png")
+            def image = file.exists() ? ImageIO.read(file) : null
+            if (image == null) throw new GradleException("Missing or unreadable PNG: ${file}")
+            if (image.width != image.height || image.width < 432) {
+                throw new GradleException("${file.name} must be square and at least 432x432")
+            }
+            [(name): image]
+        }
+
+        [mdpi: 1.0, hdpi: 1.5, xhdpi: 2.0, xxhdpi: 3.0, xxxhdpi: 4.0].each { density, scale ->
+            def dir = new File(out, "mipmap-${density}")
+            dir.mkdirs()
+            int layer = (108 * scale) as int
+            layers.each { name, image ->
+                write(resize(image, layer), new File(dir, "ic_launcher_${name}.png"))
+            }
+            // Android 6 and 7 have no adaptive icons: compose the visible 72dp of the 108dp canvas
+            int size = (48 * scale) as int
+            int full = (size * 1.5) as int
+            def shapes = [
+                ic_launcher      : new RoundRectangle2D.Double(0, 0, size, size, size * 0.4, size * 0.4),
+                ic_launcher_round: new Ellipse2D.Double(0, 0, size, size)
+            ]
+            shapes.each { name, shape ->
+                def composed = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB)
+                def g = composed.createGraphics()
+                g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON)
+                g.fill(shape)
+                g.composite = java.awt.AlphaComposite.SrcIn
+                def merged = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB)
+                def m = merged.createGraphics()
+                int offset = -((full - size) / 2) as int
+                m.drawImage(resize(layers.background, full), offset, offset, null)
+                m.drawImage(resize(layers.foreground, full), offset, offset, null)
+                m.dispose()
+                g.drawImage(merged, 0, 0, null)
+                g.dispose()
+                write(composed, new File(dir, "${name}.png"))
+            }
+        }
+
+        def adaptive = new File(out, 'mipmap-anydpi-v26')
+        adaptive.mkdirs()
+        def xml = '''<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@mipmap/ic_launcher_background" />
+    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+    <monochrome android:drawable="@mipmap/ic_launcher_monochrome" />
+</adaptive-icon>
+'''
+        new File(adaptive, 'ic_launcher.xml').text = xml
+        new File(adaptive, 'ic_launcher_round.xml').text = xml
+    }
+
+    /** Halves repeatedly before the last step, so that large sources stay sharp. */
+    static BufferedImage resize(BufferedImage source, int size) {
+        def current = source
+        while (true) {
+            int next = Math.max(size, current.width.intdiv(2))
+            def result = new BufferedImage(next, next, BufferedImage.TYPE_INT_ARGB)
+            def g = result.createGraphics()
+            g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC)
+            g.drawImage(current, 0, 0, next, next, null)
+            g.dispose()
+            current = result
+            if (next == size) return current
+        }
+    }
+
+    static void write(BufferedImage image, File file) {
+        ImageIO.write(image, 'png', file)
+    }
+}
+
+ext.GenerateLauncherIcons = GenerateLauncherIcons
