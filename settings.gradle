@@ -10,8 +10,6 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        // Only used if libsuperuser cannot be resolved from the repositories above.
-        jcenter { content { includeGroup 'eu.chainfire' } }
     }
 }
 rootProject.name = 'AbsoluteZero'

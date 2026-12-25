@@ -18,7 +18,6 @@ It also uses the third-party code and libraries below. Each licence applies only
 | [kotlinx.coroutines](https://github.com/Kotlin/kotlinx.coroutines) | Apache 2.0 | JetBrains s.r.o. and contributors |
 | [AndroidX](https://github.com/androidx/androidx) (Activity, AppCompat, Core, CoordinatorLayout, Preference, RecyclerView, SwipeRefreshLayout) | Apache 2.0 | The Android Open Source Project |
 | [Material Components for Android](https://github.com/material-components/material-components-android) | Apache 2.0 | Google |
-| [libsuperuser](https://github.com/Chainfire/libsuperuser) | Apache 2.0 | Chainfire |
 | [Shizuku API](https://github.com/RikkaApps/Shizuku-API) | MIT | RikkaW |
 
 Used only for testing, not shipped in the app: [JUnit 4](https://github.com/junit-team/junit4), Eclipse Public License 1.0.

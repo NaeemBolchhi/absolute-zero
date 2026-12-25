@@ -27,61 +27,67 @@ import android.content.pm.ShortcutManager
 import android.graphics.drawable.Icon
 import android.os.Build
 import android.util.Log
-import eu.chainfire.libsuperuser.Shell
 import nb.absolute.zero.R
 import nb.absolute.zero.userInterface.FreezeShortcutActivity
-import nb.absolute.zero.userInterface.mainActivity.AppsListAdapter
-import nb.absolute.zero.userInterface.mainActivity.MainActivity
-import java.lang.Exception
+import java.io.IOException
 
 // Try using root when called the first time, then cache the result
-val isRootAvailable by lazy {
+val isRootAvailable by lazy { runAsRoot(listOf("id"))?.contains("uid=0") == true }
+
+/**
+ * Runs the commands in one su session and waits for it to end.
+ * @return the combined output, or null if su could not be started
+ */
+private fun runAsRoot(commands: List<String>): String? = try {
+	val process = ProcessBuilder("su").redirectErrorStream(true).start()
 	try {
-		Shell.SU.available()
-	} catch (e: Shell.ShellDiedException) {
-		false
+		process.outputStream.bufferedWriter().use { writer ->
+			commands.forEach { writer.appendLine(it) }
+			writer.appendLine("exit")
+		}
+	} catch (e: IOException) {
+		Log.w(TAG, "su closed its input early", e) // For example when root access was denied
 	}
+	val output = process.inputStream.bufferedReader().use { it.readText() }
+	process.waitFor()
+	output
+} catch (e: IOException) {
+	null // No su binary
 }
 
-@Throws(Exception::class)
 fun freezeAppsUsingRoot(
 	packages: List<String>, context: Context,
 	putScreenOffAfterFreezing: Boolean = false
 ) {
 	if (Build.VERSION.SDK_INT >= 25) {
-		val shortcutManager = context.getSystemService<ShortcutManager>(ShortcutManager::class.java)
-		val shortcut: ShortcutInfo
+		val shortcutManager = context.getSystemService(ShortcutManager::class.java)
 		val intent = Intent(context, FreezeShortcutActivity::class.java)
 		intent.putExtra("extraID", "dyn_screenOff")
 		intent.action = Intent.ACTION_MAIN
-		shortcut = ShortcutInfo.Builder(context, "FreezeShortcutOff")
-				.setShortLabel(context.resources.getString(R.string.freeze_shortcut_label_screen_off))
-				.setLongLabel(context.resources.getString(R.string.freeze_shortcut_label_screen_off))
-				.setIntent(intent)
-				.setIcon(Icon.createWithResource(context, R.drawable.ic_freeze))// context.getResources().getDrawable(R.))
-				.build()
-		shortcutManager!!.dynamicShortcuts = listOf(shortcut)
+		val shortcut = ShortcutInfo.Builder(context, "FreezeShortcutOff")
+			.setShortLabel(context.getString(R.string.freeze_shortcut_label_screen_off))
+			.setLongLabel(context.getString(R.string.freeze_shortcut_label_screen_off))
+			.setIntent(intent)
+			.setIcon(Icon.createWithResource(context, R.drawable.ic_freeze))
+			.build()
+		shortcutManager.dynamicShortcuts = listOf(shortcut)
 	}
 
+	// Freezing ourselves kills this process, so that comes last, after the screen was turned off
+	val (self, others) = packages.partition { it == context.packageName }
+	val commands = mutableListOf<String>()
+	fun freeze(packageName: String) {
+		if (Build.VERSION.SDK_INT >= 23) commands.add("am set-inactive $packageName true")
+		commands.add("am force-stop $packageName")
+		commands.add("am kill $packageName")
+	}
+	others.forEach(::freeze)
+	if (putScreenOffAfterFreezing) commands.add("input keyevent 223") // KEYCODE_SLEEP
+	self.forEach(::freeze)
 
-	try {
-		val shell = Shell.Pool.SU.get()
-		//if (Build.VERSION.SDK_INT >= 23) shell.run("dumpsys battery unplug")
-		packages.forEach {
-			if (Build.VERSION.SDK_INT >= 23) {
-				shell.run("am set-inactive $it true")
-			}
-			if (it == context.packageName) {
-				if (putScreenOffAfterFreezing) shell.run("input keyevent 26")
-			}
-			shell.run("am force-stop $it")
-			shell.run("am kill $it")
-		}
-		if (putScreenOffAfterFreezing) shell.run("input keyevent 26")
-	} catch (e: Shell.ShellDiedException) {
-		Log.e(TAG, "ShellDiedException, probably we did not have root access. (???)")
+	if (runAsRoot(commands) == null) {
+		Log.e(TAG, "Could not start su, probably we do not have root access.")
 	}
 }
-
 
 private const val TAG = "SF-FreezeUsingRoot"
