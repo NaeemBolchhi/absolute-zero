@@ -6,12 +6,10 @@
 		android:title="@string/sort"
 		app:iconTint="?attr/colorOnSurface"
 		app:showAsAction="always" />
-	<item android:id="@+id/action_settings"
-		android:icon="@drawable/ic_settings_applications_black_24dp"
-		android:title="@string/settings"
-		app:iconTint="?attr/colorOnSurface"
-		app:showAsAction="always" />
 	<item android:id="@+id/action_create_shortcut"
 		android:title="@string/create_freeze_shortcut"
+		app:showAsAction="never" />
+	<item android:id="@+id/action_settings"
+		android:title="@string/settings"
 		app:showAsAction="never" />
 </menu>
