@@ -7,6 +7,5 @@
 	<string name="filter_pending">Pending</string>
 	<string name="freeze_count">Freeze %1$d</string>
 	<string name="next">Next</string>
-	<string name="source_code">Source code</string>
 	<string name="restricted_settings_hint">On Android 13 or later, a sideloaded app may be blocked here. If so, open its App info, tap the ⋮ menu and choose \"Allow restricted settings\".</string>
 </resources>
