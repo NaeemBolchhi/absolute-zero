@@ -14,7 +14,7 @@
 
 <div align="center">
 
-<a href="https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/NaeemBolchhi/absolute-zero">
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/NaeemBolchhi/absolute-zero">
 <img src="https://raw.githubusercontent.com/ImranR98/Obtainium/refs/heads/main/assets/graphics/badge_obtainium.png"
 alt="Get it on Obtainium" align="center" height="80" />
 </a>
