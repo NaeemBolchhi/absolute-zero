@@ -14,7 +14,7 @@ android {
 
     defaultConfig {
         applicationId 'nb.absolute.zero'
-        minSdk 23
+        minSdk 24
         targetSdk 34
         // GitHub Actions run number; 1 for local builds
         versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())

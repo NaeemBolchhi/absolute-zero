@@ -18,7 +18,7 @@ The namespace and application ID are both `nb.absolute.zero`.
 
 ## Build
 
-- JDK 17, Gradle 8.7, AGP 8.5.2, Kotlin 1.9.24, compile/target SDK 34, min SDK 23.
+- JDK 17, Gradle 8.7, AGP 8.5.2, Kotlin 1.9.24, compile/target SDK 34, min SDK 24 (required by Shizuku).
 - Version name and launcher icon layers come from `config/` (see `config/README.md`).
   `gradle/launcher-icons.gradle` generates the mipmaps; do not commit any under `res/`.
   `versionCode` is the GitHub run number (`GITHUB_RUN_NUMBER`), or 1 locally.

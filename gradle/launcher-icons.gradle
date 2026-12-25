@@ -35,7 +35,7 @@ abstract class GenerateLauncherIcons extends DefaultTask {
             layers.each { name, image ->
                 write(resize(image, layer), new File(dir, "ic_launcher_${name}.png"))
             }
-            // Android 6 and 7 have no adaptive icons: compose the visible 72dp of the 108dp canvas
+            // Android 7 has no adaptive icons: compose the visible 72dp of the 108dp canvas
             int size = (48 * scale) as int
             int full = (size * 1.5) as int
             def shapes = [
