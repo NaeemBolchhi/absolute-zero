@@ -2,7 +2,7 @@
 
 Force-stop background apps on demand.
 
-Absolute Zero is a fork of [SuperFreezZ](https://gitlab.com/SuperFreezZ/SuperFreezZ) by Hocuri and contributors, with Shizuku support and a Material 3 interface. It runs on Android 7.0 and later and targets Android 14 (API 34).
+Absolute Zero is a fork of [SuperFreezZ](https://gitlab.com/SuperFreezZ/SuperFreezZ) with a Material 3 interface. It adds Shizuku integration (alongside existing Root and Accessibility modes) and runs on Android 7.0 and newer.
 
 "Freezing" here means force-stopping. Apps are not disabled or uninstalled, and they can start again later.
 
@@ -23,7 +23,7 @@ Choose one under **Settings > Freeze method**.
 | Method | What you need | How it works |
 |---|---|---|
 | Root | A rooted device | Force-stops apps in the background |
-| Shizuku | The [Shizuku](https://shizuku.rikka.app/) app, running, with permission granted | Force-stops apps in the background, without root |
+| Shizuku | The [Shizuku](https://shizuku.rikka.app/) app or a compatible fork, running with permission granted | Force-stops apps in the background, without root |
 | Accessibility | The Absolute Zero accessibility service enabled | Opens each app's info page and taps **Force stop** and **OK** for you |
 
 If the accessibility service is off, you can freeze manually: Absolute Zero opens each app's info page and you tap the buttons yourself.
@@ -71,16 +71,7 @@ Force-stopping apps often can drain the battery *faster*, because starting them 
 2. Open **Actions > Build APK > Run workflow**.
 3. Download the APK from the run's artifacts.
 
-For a signed release build, add these repository secrets:
-
-| Secret | Value |
-|---|---|
-| `KEYSTORE_BASE64` | Your keystore file, Base64-encoded |
-| `KEYSTORE_PASSWORD` | Keystore password |
-| `KEY_ALIAS` | Key alias |
-| `KEY_PASSWORD` | Key password |
-
-Without them the workflow builds a debug APK. Its signing key changes between runs, so you have to uninstall the old build before installing a new one.
+For a signed release build, add repository secrets (check AGENTS.md).
 
 ### Locally
 
