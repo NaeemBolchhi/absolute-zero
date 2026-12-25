@@ -94,7 +94,7 @@ class AppsListAdapter internal constructor(
 		}
 
 
-	var filter: ListFilter = ListFilter.ALL
+	internal var filter: ListFilter = ListFilter.ALL
 		set(value) {
 			field = value
 			refreshList()
