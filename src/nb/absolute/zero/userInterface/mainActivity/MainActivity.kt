@@ -49,6 +49,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import nb.absolute.zero.AsyncDelegated
 import nb.absolute.zero.R
 import nb.absolute.zero.backend.ShizukuFreezer
+import nb.absolute.zero.backend.forgetRootDenial
 import nb.absolute.zero.backend.getApplications
 import nb.absolute.zero.database.prefIntroAlreadyShown
 import nb.absolute.zero.database.prefListSortMode
@@ -135,6 +136,11 @@ class MainActivity : AppCompatActivity() {
 
 		// Refresh the apps list because it could have changed in the meantime (or Companion.onResume())
 		appsListAdapter.refresh()
+	}
+
+	override fun onRestart() {
+		super.onRestart()
+		forgetRootDenial()
 	}
 
 	override fun onPause() {

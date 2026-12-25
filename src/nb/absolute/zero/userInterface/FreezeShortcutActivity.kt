@@ -37,6 +37,7 @@ import nb.absolute.zero.backend.freezeAppsUsingRoot
 import nb.absolute.zero.backend.getAppsPendingFreeze
 import nb.absolute.zero.backend.FreezeMethod
 import nb.absolute.zero.backend.freezeMethod
+import nb.absolute.zero.backend.forgetRootDenial
 import nb.absolute.zero.backend.shouldUseRoot
 import nb.absolute.zero.database.getPrefs
 import nb.absolute.zero.database.prefUseAccessibilityService
@@ -61,6 +62,7 @@ class FreezeShortcutActivity : Activity() {
 
 		activity = this
 		isBeingNewlyCreated = true
+		if (savedInstanceState == null) forgetRootDenial()
 
 		screenOff = (intent.getStringExtra(EXTRA_ID) == EXTRA_SCREEN_OFF)
 

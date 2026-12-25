@@ -49,6 +49,7 @@ import nb.absolute.zero.backend.FreezerService
 import nb.absolute.zero.backend.FreezeMethod
 import nb.absolute.zero.backend.freezeMethod
 import nb.absolute.zero.backend.isRootAvailable
+import nb.absolute.zero.backend.forgetRootDenial
 import nb.absolute.zero.backend.usageStatsPermissionGranted
 import nb.absolute.zero.userInterface.intro.INTRO_SHOW_ACCESSIBILITY_SERVICE_CHOOSER
 import nb.absolute.zero.userInterface.intro.IntroActivity
@@ -177,9 +178,12 @@ class SettingsActivity : AppCompatActivity() {
 		private fun selectFreezeMethod(method: FreezeMethod): Boolean {
 			val context = requireContext()
 			when (method) {
-				FreezeMethod.ROOT -> if (!isRootAvailable) {
-					Toast.makeText(context, R.string.root_not_available, Toast.LENGTH_LONG).show()
-					return false
+				FreezeMethod.ROOT -> {
+					forgetRootDenial()
+					if (!isRootAvailable) {
+						Toast.makeText(context, R.string.root_not_available, Toast.LENGTH_LONG).show()
+						return false
+					}
 				}
 				FreezeMethod.SHIZUKU -> if (!ShizukuFreezer.hasPermission()) {
 					if (ShizukuFreezer.isRunning()) {

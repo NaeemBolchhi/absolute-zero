@@ -25,8 +25,21 @@ import android.os.Build
 import android.util.Log
 import java.io.IOException
 
-// Try using root when called the first time, then cache the result
-val isRootAvailable by lazy { runAsRoot(listOf("id"))?.contains("uid=0") == true }
+private var rootCheckResult: Boolean? = null
+
+/** Asks su the first time, then remembers the answer until [forgetRootDenial] is called. */
+val isRootAvailable: Boolean
+	get() = rootCheckResult
+		?: (runAsRoot(listOf("id"))?.contains("uid=0") == true).also { rootCheckResult = it }
+
+/**
+ * Makes the next [isRootAvailable] ask again if root was not available, because it can be granted
+ * while we are running. Do not call this from onResume(): the su prompt itself resumes the activity,
+ * which could prompt over and over.
+ */
+fun forgetRootDenial() {
+	if (rootCheckResult == false) rootCheckResult = null
+}
 
 /**
  * Runs the commands in one su session and waits for it to end.
