@@ -1,4 +1,25 @@
-# Absolute Zero
+<div align="center">
+<img src="config/icon/absolute-zero.png" alt="Logo" height="192" />
+</div>
+
+<h1 align="center">Absolute Zero</h1>
+
+<div align="center">
+
+[![Release](https://img.shields.io/github/v/release/NaeemBolchhi/absolute-zero?style=for-the-badge&label=Release)](https://github.com/NaeemBolchhi/absolute-zero/releases/latest)
+[![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://www.android.com/)
+[![License](https://img.shields.io/badge/License-GPL_v3-blue?style=for-the-badge&logo=gnu)](LICENSE)
+
+</div>
+
+<div align="center">
+
+<a href="https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/NaeemBolchhi/absolute-zero">
+<img src="https://raw.githubusercontent.com/ImranR98/Obtainium/refs/heads/main/assets/graphics/badge_obtainium.png"
+alt="Get it on Obtainium" align="center" height="80" />
+</a>
+
+</div>
 
 Force-stop background apps on demand.
 
