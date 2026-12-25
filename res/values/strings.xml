@@ -17,8 +17,8 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 along with SuperFreezZ.  If not, see <http://www.gnu.org/licenses/>.
---><resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="msg_search">Search</string>
+-->
+<resources>
     <string name="msg_search_help">Search…</string>
     <string name="share_exception">Unexpected error. Report using…</string>
     <string name="accessibility_service_description">Turning this on lets you automatically freeze apps. 
@@ -31,7 +31,6 @@ along with SuperFreezZ.  If not, see <http://www.gnu.org/licenses/>.
 \n 
 \nThe accessibility service can also be used to lock the screen after freezing on newer Android versions.</string>
     <string name="freeze_shortcut_label">Freeze</string>
-    <string name="freeze_shortcut_label_screen_off">Screen off</string>
     <string name="NothingToFreeze">Nothing to freeze</string>
     <string name="undo">Undo</string>
     <string name="icon">Icon</string>
@@ -48,7 +47,7 @@ along with SuperFreezZ.  If not, see <http://www.gnu.org/licenses/>.
     <string name="all_apps">All apps</string>
     <string name="usagestats_access">UsageStats access</string>
     <string name="usatestats_explanation">UsageStats access makes it possible for Absolute Zero to freeze apps only if you
-		did not use them for some time (INTELLIGENT FREEZE).
+		did not use them for some time (SMART FREEZE).
 	</string>
     <string name="enable">Enable</string>
     <string name="usagestats_not_enabled">You did not grant UsageStats access.</string>
@@ -70,8 +69,8 @@ along with SuperFreezZ.  If not, see <http://www.gnu.org/licenses/>.
     <string name="intro_never_freeze_title">Freeze Mode: NEVER FREEZE</string>
     <string name="intro_never_freeze_explanation">NEVER FREEZE will - turn off freezing and never freeze an app.
 	</string>
-    <string name="intro_auto_freeze_title">Freeze Mode: INTELLIGENT</string>
-    <string name="intro_auto_freeze_explanation">INTELLIGENT FREEZE will freeze an app only if it has not been used for some
+    <string name="intro_auto_freeze_title">Freeze Mode: SMART</string>
+    <string name="intro_auto_freeze_explanation">SMART FREEZE will freeze an app only if it has not been used for some
 		time (7 days by default). Also, apps from F-Droid will not be frozen.
 	</string>
     <string name="freeze_manually">Freeze manually</string>
@@ -95,41 +94,30 @@ along with SuperFreezZ.  If not, see <http://www.gnu.org/licenses/>.
     <string-array name="standard_freeze_mode_titles">
         <item>Always freeze</item>
         <item>Never freeze</item>
-        <item>Intelligent</item>
+        <item>Smart</item>
     </string-array>
     <string-array name="standard_freeze_mode_values" translatable="false">
         <item>0</item>
         <item>1</item>
         <item>2</item>
     </string-array>
-    <!-- Example settings for Data & Sync -->
     <string name="pref_header_about">About</string>
-    <!-- Example settings for Notifications -->
     <string name="pref_header_freezing">Freezing apps</string>
     <string name="appslist_show_special">Show special apps in the list</string>
-    <string name="pref_intelligentfreeze_delay">INTELLIGENT: Freeze after… (days)</string>
+    <string name="pref_intelligentfreeze_delay">SMART: Freeze after… (days)</string>
     <string name="pref_summary_appslist_show_special">The Launcher, Absolute Zero itself and system apps are hidden by default.</string>
     <string name="create_freeze_shortcut">Create Freeze shortcut</string>
     <string name="settings">Settings</string>
     <string name="sort">Sort</string>
-    <string name="pref_header_freezing_summary">Customize how and which apps are frozen</string>
-    <string name="pref_header_about_summary">Useful links, send logs</string>
-    <string name="pref_header_appslist_summary">Show special apps, standard freeze mode</string>
-    <string name="freeze_apps_now">Freeze apps now</string>
     <string name="freeze_on_screen_off_title">Freeze when the screen turns off</string>
     <string name="freeze_on_screen_off_sum">You will need to disable \'Power button instantly locks\' in the device settings</string>
-    <string name="problems">Problems</string>
-    <string name="links">Links</string>
-    <string name="info">Info</string>
     <string name="view_intro_again">View intro again</string>
     <string name="logs_copied">Logs copied to clipboard.</string>
     <string name="share_logs">Share logs using…</string>
     <string name="sf_crashed">Absolute Zero crashed. Please send a report, if you did not already do it.</string>
-    <string name="report">Report an issue, propose a feature, …</string>
     <string name="send_logs">Share logs</string>
     <string name="source_code">Source code</string>
     <string name="license">License</string>
-    <string name="credits_and_licenses">Credits and third-party licenses</string>
     <string name="already_frozen">Already frozen</string>
     <string-array name="sortmodes">
         <item>Name</item>
@@ -138,22 +126,17 @@ along with SuperFreezZ.  If not, see <http://www.gnu.org/licenses/>.
         <item>User/system</item>
     </string-array>
     <string name="intro_header_welcome">welcome to</string>
-    <string name="intro_header_modes">modes</string>
-    <string name="intro_header_automaticfreezing">automatic freezing</string>
     <string name="sort_by">Sort by</string>
     <string name="not_available">Not available</string>
     <string name="fdroid_app_not_pending_freeze">F-Droid app</string>
     <string name="used_recently_and_frozen">Used recently <![CDATA[&]]> frozen</string>
-    <string name="pref_intelligentfreeze_freeze_fdroid">INTELLIGENT: Freeze F-Droid apps</string>
+    <string name="pref_intelligentfreeze_freeze_fdroid">SMART: Freeze F-Droid apps</string>
     <string name="pref_intelligentfreeze_freeze_fdroid_sum">F-Droid apps usually do not run in the background that much.</string>
     <string name="sort_last_time_used_explanation">"Maybe you can uninstall some of the apps at the top of this list (because you did not use them for a long time)\?"</string>
     <string name="other_apps">Other apps</string>
     <string name="system_apps">System apps</string>
     <string name="user_apps">User apps</string>
-    <string name="if_you_like_this_app">If you like this app…</string>
-    <string name="plz_help_translating">…please help translating it.</string>
     <string name="changed_freeze_mode">Changed freeze mode</string>
-    <string name="version_abbrev">v</string>
     <string name="freeze_question">Freeze this app?</string>
     <string name="power_button_hint">Hint: Press the Power button to abort the freeze process</string>
     <string name="warning">Warning</string>
@@ -167,6 +150,32 @@ along with SuperFreezZ.  If not, see <http://www.gnu.org/licenses/>.
     <string name="select_enable_toast">Please select Absolute Zero, then enable access</string>
     <string name="accessibility_service_dialog_message">Absolute Zero needs the accessibility service in order to automate freezing.\n\nPlease select Absolute Zero, then enable access.</string>
     <string name="accessibility_service">Accessibility Service</string>
-    <string name="plz_decide">Please select \'Yes\' or \'No\'</string>
 	<string name="cant_freeze">Seems like this app can\'t be frozen.</string>
+	<string name="mode_always">Always</string>
+	<string name="mode_smart">Smart</string>
+	<string name="mode_never">Never</string>
+	<string name="filter_all">All</string>
+	<string name="filter_pending">Pending</string>
+	<string name="freeze_count">Freeze %1$d</string>
+	<string name="next">Next</string>
+	<string name="restricted_settings_hint">On Android 13 or later, a sideloaded app may be blocked here. If so, open its App info, tap the ⋮ menu and choose \"Allow restricted settings\".</string>
+	<string name="freeze_method_title">Freeze method</string>
+	<string name="root_not_available">Root access is not available.</string>
+	<string-array name="freeze_method_titles" translatable="false">
+		<item>Root</item>
+		<item>Shizuku</item>
+		<item>Accessibility</item>
+	</string-array>
+	<!-- Must match FreezeMethod.value -->
+	<string-array name="freeze_method_values" translatable="false">
+		<item>root</item>
+		<item>shizuku</item>
+		<item>accessibility</item>
+	</string-array>
+	<string name="freeze_screen_off_short_label">Freeze &amp; off</string>
+	<string name="freeze_screen_off_label">Freeze &amp; screen off</string>
+	<string name="screen_off_unavailable">Could not turn off the screen. This needs root, Shizuku, or the accessibility service on Android 9 or later.</string>
+	<string name="shizuku_not_running">Shizuku is not running. Start it in the Shizuku app.</string>
+	<string name="shizuku_denied">Shizuku permission was not granted. You can change this in the Shizuku app.</string>
+	<string name="shizuku_failed">Shizuku could not freeze the app(s).</string>
 </resources>

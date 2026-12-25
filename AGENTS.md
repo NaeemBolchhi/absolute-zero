@@ -31,7 +31,7 @@ The namespace and application ID are both `nb.absolute.zero`.
 
 - XML views with Material Components 3. No Compose.
 - Use theme attributes for colours so dynamic colour and dark mode work.
-- Put new strings in `res/values/strings_neo.xml`. Other locales come from upstream.
+- The app is English only. Put all strings in `res/values/strings.xml`.
 - Treat `FreezerService` as fragile: it matches Android Settings class names and button labels.
   Test changes on a real device.
 - Shizuku runs through a user service (`IShellService.aidl`, `ShellService.kt`, `FreezeUsingShizuku.kt`).

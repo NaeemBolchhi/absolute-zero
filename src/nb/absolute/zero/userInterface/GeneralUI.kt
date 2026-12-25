@@ -147,7 +147,7 @@ internal fun showSortChooserDialog(
 						if (usageStatsPermissionGranted(context)) {
 							onChosen(which)
 							Handler().post { recreate() }
-							// Recreate because the list items shall show the "Intelligent freeze"
+							// Recreate because the list items shall show the "Smart freeze"
 							// button now (they have to change). The easiest possibility to refresh them
 							// is to recreate the whole activity.
 						}

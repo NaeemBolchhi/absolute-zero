@@ -1,9 +1,101 @@
 # Absolute Zero
 
-A fork of [SuperFreezZ](https://gitlab.com/SuperFreezZ/SuperFreezZ) by Hocuri and contributors, with a Material 3 interface.
+Force-stop background apps on demand.
 
-## Build
-On GitHub, open **Actions > Build APK > Run workflow**, then download the artifact. See `AGENTS.md` for signing.
+Absolute Zero is a fork of [SuperFreezZ](https://gitlab.com/SuperFreezZ/SuperFreezZ) by Hocuri and contributors, with Shizuku support and a Material 3 interface. It runs on Android 7.0 and later and targets Android 14 (API 34).
+
+"Freezing" here means force-stopping. Apps are not disabled or uninstalled, and they can start again later.
+
+## Features
+
+- **Three freeze methods:** root, Shizuku or an accessibility service, with manual freezing as a fallback
+- **A mode for each app:** Always, Smart or Never
+- **One-tap freezing** of every pending app, or tap a single app to freeze it
+- **Freeze when the screen turns off** (optional)
+- **Launcher shortcuts:** *Freeze* and *Freeze & screen off*
+- **Material 3 interface** with search, filters, sorting, dark mode and dynamic colour
+- **No internet permission**
+
+## Freeze methods
+
+Choose one under **Settings > Freeze method**.
+
+| Method | What you need | How it works |
+|---|---|---|
+| Root | A rooted device | Force-stops apps in the background |
+| Shizuku | The [Shizuku](https://shizuku.rikka.app/) app, running, with permission granted | Force-stops apps in the background, without root |
+| Accessibility | The Absolute Zero accessibility service enabled | Opens each app's info page and taps **Force stop** and **OK** for you |
+
+If the accessibility service is off, you can freeze manually: Absolute Zero opens each app's info page and you tap the buttons yourself.
+
+The accessibility service only watches the system Settings app. Because it relies on the layout of that app, it may not work on every manufacturer's version of Android.
+
+On Android 13 or later, a sideloaded app may be blocked from enabling the service. Open Absolute Zero's **App info**, tap the ⋮ menu and choose **Allow restricted settings**.
+
+## Freeze modes
+
+| Mode | Behaviour |
+|---|---|
+| Always | Freeze whenever the app is running |
+| Smart | Freeze only if the app has not been used recently (7 days by default) |
+| Never | Leave the app out of batch freezing |
+
+- Smart needs **Usage access**. Without it, apps set to Smart are treated as Never.
+- Smart skips known F-Droid apps unless you turn on freezing them in Settings.
+- By default, user apps are set to Smart and system apps to Never.
+- System apps, the launcher and Absolute Zero itself are hidden by default.
+
+## Usage
+
+1. Install the APK and follow the intro.
+2. Choose a freeze method and grant what it needs.
+3. Grant Usage access if you want Smart mode.
+4. Set a mode for each app.
+5. Tap the **Freeze** button.
+
+Tap an app to freeze just that one. Long-press it to open its app info.
+
+### Freeze when the screen turns off
+
+This needs the accessibility service to be enabled, even if you freeze with root or Shizuku. If you are not using Shizuku, you may also need to turn off **Power button instantly locks** in the system settings and let Absolute Zero modify system settings.
+
+## A note on battery life
+
+Force-stopping apps often can drain the battery *faster*, because starting them again uses power. Freeze apps you rarely use, do not trust or find annoying, rather than everything.
+
+## Building
+
+### On GitHub
+
+1. Fork this repository.
+2. Open **Actions > Build APK > Run workflow**.
+3. Download the APK from the run's artifacts.
+
+For a signed release build, add these repository secrets:
+
+| Secret | Value |
+|---|---|
+| `KEYSTORE_BASE64` | Your keystore file, Base64-encoded |
+| `KEYSTORE_PASSWORD` | Keystore password |
+| `KEY_ALIAS` | Key alias |
+| `KEY_PASSWORD` | Key password |
+
+Without them the workflow builds a debug APK. Its signing key changes between runs, so you have to uninstall the old build before installing a new one.
+
+### Locally
+
+You need JDK 17, the Android SDK (API 34) and Gradle 8.14.9. There is no Gradle wrapper.
+
+```sh
+gradle assembleDebug
+```
+
+The APK is written to `build/outputs/apk/debug/`.
+
+The version name and launcher icon are set in [`config/`](config/README.md).
 
 ## Licence
-GPL-3.0-or-later. See `LICENSE` and `Credits and third-party licenses.md`.
+
+GPL-3.0-or-later. See [`LICENSE`](LICENSE). Some files and libraries use other licences, listed in [Credits and third-party licenses](Credits%20and%20third-party%20licenses.md).
+
+Absolute Zero is based on the work of Hocuri and the SuperFreezZ contributors.
