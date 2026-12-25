@@ -12,7 +12,6 @@ import android.widget.Toast
 import rikka.shizuku.Shizuku
 import nb.absolute.zero.BuildConfig
 import nb.absolute.zero.R
-import nb.absolute.zero.database.getPrefs
 import java.util.concurrent.Executors
 
 private const val TAG = "SF-FreezeShizuku"
@@ -38,9 +37,10 @@ object ShizukuFreezer {
 	fun hasPermission(): Boolean =
 		isRunning() && Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED
 
-	fun isEnabledByUser(context: Context) = getPrefs(context).getBoolean("use_shizuku", false)
+	fun isEnabledByUser(context: Context) = context.freezeMethod == FreezeMethod.SHIZUKU
 
-	fun isReady(context: Context) = isEnabledByUser(context) && hasPermission()
+	// Permission first: reading the chosen method can ask for root when nothing was chosen yet
+	fun isReady(context: Context) = hasPermission() && isEnabledByUser(context)
 
 	private val serviceArgs by lazy {
 		Shizuku.UserServiceArgs(
@@ -102,7 +102,10 @@ object ShizukuFreezer {
 				// Freezing ourselves kills this process, so that comes last.
 				val (self, others) = job.packages.partition { it == BuildConfig.APPLICATION_ID }
 				others.forEach { if (!shell.forceStop(it)) failed++ }
-				if (job.sleepAfter) shell.sleepScreen()
+				if (job.sleepAfter) {
+					ignoreOwnScreenOff()
+					shell.sleepScreen()
+				}
 				self.forEach { shell.forceStop(it) }
 			} catch (e: Exception) { // RemoteException if Shizuku was stopped meanwhile
 				Log.e(TAG, "Freezing failed", e)

@@ -45,6 +45,7 @@ import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import nb.absolute.zero.AsyncDelegated
 import nb.absolute.zero.R
 import nb.absolute.zero.backend.ShizukuFreezer
@@ -187,11 +188,24 @@ class MainActivity : AppCompatActivity() {
 	}
 
 	private fun createShortcut() {
-		val intent = Intent(this, FreezeShortcutActivity::class.java)
+		val labels = arrayOf(
+			getString(R.string.freeze_shortcut_label),
+			getString(R.string.freeze_screen_off_label)
+		)
+		MaterialAlertDialogBuilder(this)
+			.setTitle(R.string.create_freeze_shortcut)
+			.setItems(labels) { _, which -> pinShortcut(screenOff = which == 1) }
+			.setNegativeButton(android.R.string.cancel, null)
+			.show()
+	}
+
+	private fun pinShortcut(screenOff: Boolean) {
+		val intent = FreezeShortcutActivity.createShortcutIntent(this, screenOff)
 			.setAction(Intent.ACTION_MAIN)
-			.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
-		val shortcut = ShortcutInfoCompat.Builder(this, "pinned_freeze")
-			.setShortLabel(getString(R.string.freeze_shortcut_label))
+		val id = if (screenOff) "pinned_freeze_screen_off" else "pinned_freeze"
+		val label = if (screenOff) R.string.freeze_screen_off_short_label else R.string.freeze_shortcut_label
+		val shortcut = ShortcutInfoCompat.Builder(this, id)
+			.setShortLabel(getString(label))
 			.setIcon(IconCompat.createWithResource(this, R.drawable.ic_freeze))
 			.setIntent(intent)
 			.build()

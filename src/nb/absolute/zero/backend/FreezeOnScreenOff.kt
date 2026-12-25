@@ -31,6 +31,7 @@ import android.content.Context.KEYGUARD_SERVICE
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.PowerManager
+import android.os.SystemClock
 import android.provider.Settings
 import android.provider.Settings.System.*
 import android.util.Log
@@ -60,6 +61,16 @@ internal fun freezeOnScreenOff_init(
 	return screenReceiver
 }
 
+private const val OWN_SCREEN_OFF_WINDOW_MS = 5000L
+
+@Volatile
+private var ignoreScreenOffUntil = 0L
+
+/** Call when we turn off the screen after freezing, so that "freeze on screen off" does not run again. */
+internal fun ignoreOwnScreenOff() {
+	ignoreScreenOffUntil = SystemClock.elapsedRealtime() + OWN_SCREEN_OFF_WINDOW_MS
+}
+
 /**
  * Receives and handles a broadcast when the screen turns off.
  */
@@ -86,6 +97,11 @@ private val screenReceiver by lazy {
 				}
 
 				FreezerService.stopAnyCurrentFreezing() // If a freeze was already running, stop it
+
+				if (SystemClock.elapsedRealtime() < ignoreScreenOffUntil) {
+					ignoreScreenOffUntil = 0L
+					return
+				}
 
 				if (getPrefs(context).getBoolean("freeze_on_screen_off", false)
 					&& (context.prefUseAccessibilityService || ShizukuFreezer.isReady(context))

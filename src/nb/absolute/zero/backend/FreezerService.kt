@@ -240,6 +240,7 @@ class FreezerService : AccessibilityService() {
 
 	override fun onServiceConnected() {
 		isEnabled = true
+		instance = this
 
 		// From now on, expect that the service works:
 		prefUseAccessibilityService = true
@@ -256,6 +257,7 @@ class FreezerService : AccessibilityService() {
 	override fun onDestroy() {
 		Log.i(TAG, "FreezerService was destroyed.")
 		isEnabled = false
+		instance = null
 		screenReceiver?.let { unregisterReceiver(it) }
 		stopAnyCurrentFreezing()
 	}
@@ -272,6 +274,16 @@ class FreezerService : AccessibilityService() {
 			private set
 
 		private val timeoutHandler = Handler()
+
+		private var instance: FreezerService? = null
+
+		/** @return false if the service is not running or Android is older than 9 */
+		fun lockScreen(): Boolean {
+			val service = instance ?: return false
+			if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return false
+			ignoreOwnScreenOff()
+			return service.performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN)
+		}
 
 		/**
 		 * Clicks the "Force Stop", the "OK" and the "Back" button when the corresponding screen turns up.

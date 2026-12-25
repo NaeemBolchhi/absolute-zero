@@ -21,14 +21,8 @@
 package nb.absolute.zero.backend
 
 import android.content.Context
-import android.content.Intent
-import android.content.pm.ShortcutInfo
-import android.content.pm.ShortcutManager
-import android.graphics.drawable.Icon
 import android.os.Build
 import android.util.Log
-import nb.absolute.zero.R
-import nb.absolute.zero.userInterface.FreezeShortcutActivity
 import java.io.IOException
 
 // Try using root when called the first time, then cache the result
@@ -59,20 +53,6 @@ fun freezeAppsUsingRoot(
 	packages: List<String>, context: Context,
 	putScreenOffAfterFreezing: Boolean = false
 ) {
-	if (Build.VERSION.SDK_INT >= 25) {
-		val shortcutManager = context.getSystemService(ShortcutManager::class.java)
-		val intent = Intent(context, FreezeShortcutActivity::class.java)
-		intent.putExtra("extraID", "dyn_screenOff")
-		intent.action = Intent.ACTION_MAIN
-		val shortcut = ShortcutInfo.Builder(context, "FreezeShortcutOff")
-			.setShortLabel(context.getString(R.string.freeze_shortcut_label_screen_off))
-			.setLongLabel(context.getString(R.string.freeze_shortcut_label_screen_off))
-			.setIntent(intent)
-			.setIcon(Icon.createWithResource(context, R.drawable.ic_freeze))
-			.build()
-		shortcutManager.dynamicShortcuts = listOf(shortcut)
-	}
-
 	// Freezing ourselves kills this process, so that comes last, after the screen was turned off
 	val (self, others) = packages.partition { it == context.packageName }
 	val commands = mutableListOf<String>()
@@ -88,6 +68,8 @@ fun freezeAppsUsingRoot(
 	if (runAsRoot(commands) == null) {
 		Log.e(TAG, "Could not start su, probably we do not have root access.")
 	}
+	// The screen-off broadcast is only delivered after this function returns
+	if (putScreenOffAfterFreezing) ignoreOwnScreenOff()
 }
 
 private const val TAG = "SF-FreezeUsingRoot"

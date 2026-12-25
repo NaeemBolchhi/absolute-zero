@@ -3,8 +3,8 @@
 	xmlns:app="http://schemas.android.com/apk/res-auto">
 
 	<PreferenceCategory app:title="@string/pref_header_freezing" app:iconSpaceReserved="false">
-		<SwitchPreferenceCompat app:key="use_shizuku" app:title="@string/shizuku_title" app:summary="@string/shizuku_summary" app:defaultValue="false" app:iconSpaceReserved="false" />
-		<SwitchPreferenceCompat app:key="use_accessibility_service" app:title="@string/automate_the_freezing_of_apps" app:defaultValue="true" app:iconSpaceReserved="false" />
+		<nb.absolute.zero.userInterface.settingsActivity.RevertibleDropDownPreference app:key="freeze_method" app:title="@string/freeze_method_title" app:entries="@array/freeze_method_titles" app:entryValues="@array/freeze_method_values" app:persistent="false" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+		<SwitchPreferenceCompat app:key="use_accessibility_service" app:title="@string/automate_the_freezing_of_apps" app:persistent="false" app:iconSpaceReserved="false" />
 		<SwitchPreferenceCompat app:key="freeze_on_screen_off" app:title="@string/freeze_on_screen_off_title" app:summary="@string/freeze_on_screen_off_sum" app:defaultValue="false" app:dependency="use_accessibility_service" app:iconSpaceReserved="false" />
 		<SwitchPreferenceCompat app:key="use_usagestats" app:title="@string/usagestats_access" app:summary="@string/usatestats_explanation" app:defaultValue="true" app:iconSpaceReserved="false" />
 		<EditTextPreference app:key="autofreeze_delay" app:title="@string/pref_intelligentfreeze_delay" app:defaultValue="7" app:dependency="use_usagestats" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />

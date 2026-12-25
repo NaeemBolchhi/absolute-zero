@@ -1,7 +1,7 @@
 # Absolute Zero
 
 A fork of [SuperFreezZ](https://gitlab.com/SuperFreezZ/SuperFreezZ) with a Material 3 UI.
-It force-stops apps with root, Shizuku or an accessibility service (in that order), or manually.
+It force-stops apps with root, Shizuku or an accessibility service (chosen in settings), or manually.
 
 ## Layout
 
@@ -36,6 +36,6 @@ The namespace and application ID are both `nb.absolute.zero`.
   Test changes on a real device.
 - Shizuku runs through a user service (`IShellService.aidl`, `ShellService.kt`, `FreezeUsingShizuku.kt`).
   Shizuku restarts the service when `versionCode` changes, so local builds need a manual bump.
-- Freeze-on-screen-off is registered by `FreezerService`, so it needs the accessibility service even with Shizuku.
+- Freeze-on-screen-off is registered by `FreezerService`, so it needs the accessibility service even with root or Shizuku.
 - Licence is GPL-3.0-or-later (some files MIT). Keep existing copyright headers.
 - Never send logs or crash reports to the upstream author's address.

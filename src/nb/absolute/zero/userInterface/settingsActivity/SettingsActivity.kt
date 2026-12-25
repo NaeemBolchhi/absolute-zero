@@ -24,6 +24,7 @@ package nb.absolute.zero.userInterface.settingsActivity
 
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -45,6 +46,9 @@ import nb.absolute.zero.backend.ShizukuFreezer
 import nb.absolute.zero.BuildConfig
 import nb.absolute.zero.R
 import nb.absolute.zero.backend.FreezerService
+import nb.absolute.zero.backend.FreezeMethod
+import nb.absolute.zero.backend.freezeMethod
+import nb.absolute.zero.backend.isRootAvailable
 import nb.absolute.zero.backend.usageStatsPermissionGranted
 import nb.absolute.zero.userInterface.intro.INTRO_SHOW_ACCESSIBILITY_SERVICE_CHOOSER
 import nb.absolute.zero.userInterface.intro.IntroActivity
@@ -74,7 +78,8 @@ class SettingsActivity : AppCompatActivity() {
 			Shizuku.OnRequestPermissionResultListener { requestCode, result ->
 				if (requestCode != SHIZUKU_REQUEST) return@OnRequestPermissionResultListener
 				if (result == PackageManager.PERMISSION_GRANTED) {
-					findPreference<SwitchPreferenceCompat>("use_shizuku")?.isChecked = true
+					requireContext().freezeMethod = FreezeMethod.SHIZUKU
+					showFreezeMethod()
 				} else {
 					Toast.makeText(requireContext(), R.string.shizuku_denied, Toast.LENGTH_LONG).show()
 				}
@@ -94,19 +99,15 @@ class SettingsActivity : AppCompatActivity() {
 		override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
 			setPreferencesFromResource(R.xml.preferences, rootKey)
 
-			findPreference<SwitchPreferenceCompat>("use_shizuku")
-				?.setOnPreferenceChangeListener { _, newValue ->
-					when {
-						newValue != true || ShizukuFreezer.hasPermission() -> true
-						!ShizukuFreezer.isRunning() -> {
-							Toast.makeText(requireContext(), R.string.shizuku_not_running, Toast.LENGTH_LONG).show()
-							false
-						}
-						else -> {
-							Shizuku.requestPermission(SHIZUKU_REQUEST)
-							false // The listener switches it on once granted
-						}
+			findPreference<RevertibleDropDownPreference>("freeze_method")
+				?.setOnPreferenceChangeListener { preference, newValue ->
+					val method = FreezeMethod.values().first { it.value == newValue }
+					val accepted = selectFreezeMethod(method)
+					if (!accepted) {
+						// Posted, because the dropdown is still handling the selection
+						view?.post { (preference as RevertibleDropDownPreference).revertSelection() }
 					}
+					accepted
 				}
 
 			findPreference<EditTextPreference>("autofreeze_delay")?.setOnBindEditTextListener {
@@ -115,18 +116,7 @@ class SettingsActivity : AppCompatActivity() {
 
 			findPreference<SwitchPreferenceCompat>("use_accessibility_service")
 				?.setOnPreferenceChangeListener { _, _ ->
-					if (FreezerService.isEnabled) {
-						Toast.makeText(
-							requireContext(),
-							"Please disable accessibility service for Absolute Zero",
-							Toast.LENGTH_LONG
-						).show()
-						startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-					} else {
-						val intent = Intent(requireContext(), IntroActivity::class.java)
-						intent.action = INTRO_SHOW_ACCESSIBILITY_SERVICE_CHOOSER
-						startActivity(intent)
-					}
+					openAccessibilityPage()
 					false // The state is updated in onResume()
 				}
 
@@ -160,10 +150,53 @@ class SettingsActivity : AppCompatActivity() {
 
 		override fun onResume() {
 			super.onResume()
+			showFreezeMethod()
 			findPreference<SwitchPreferenceCompat>("use_accessibility_service")?.isChecked =
 				FreezerService.isEnabled
 			findPreference<SwitchPreferenceCompat>("use_usagestats")?.isChecked =
 				usageStatsPermissionGranted(requireContext())
+		}
+
+		/** Opens the accessibility settings, scrolled to and highlighting our service where Android supports it. */
+		private fun openAccessibilityPage() {
+			val service = ComponentName(requireContext(), FreezerService::class.java).flattenToString()
+			val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+				.putExtra(":settings:fragment_args_key", service)
+				.putExtra(":settings:show_fragment_args", Bundle().apply {
+					putString(":settings:fragment_args_key", service)
+				})
+			startActivity(intent)
+		}
+
+		private fun showFreezeMethod() {
+			findPreference<RevertibleDropDownPreference>("freeze_method")?.value =
+				requireContext().freezeMethod.value
+		}
+
+		/** @return false if the method can not be used (yet) */
+		private fun selectFreezeMethod(method: FreezeMethod): Boolean {
+			val context = requireContext()
+			when (method) {
+				FreezeMethod.ROOT -> if (!isRootAvailable) {
+					Toast.makeText(context, R.string.root_not_available, Toast.LENGTH_LONG).show()
+					return false
+				}
+				FreezeMethod.SHIZUKU -> if (!ShizukuFreezer.hasPermission()) {
+					if (ShizukuFreezer.isRunning()) {
+						Shizuku.requestPermission(SHIZUKU_REQUEST) // The listener selects it once granted
+					} else {
+						Toast.makeText(context, R.string.shizuku_not_running, Toast.LENGTH_LONG).show()
+					}
+					return false
+				}
+				FreezeMethod.ACCESSIBILITY -> if (!FreezerService.isEnabled) {
+					val intent = Intent(context, IntroActivity::class.java)
+					intent.action = INTRO_SHOW_ACCESSIBILITY_SERVICE_CHOOSER
+					startActivity(intent)
+				}
+			}
+			context.freezeMethod = method
+			return true
 		}
 
 		private fun showScreenOffWarning() {

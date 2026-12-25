@@ -43,7 +43,7 @@ import nb.absolute.zero.R
 import nb.absolute.zero.backend.FreezerService
 import nb.absolute.zero.backend.ShizukuFreezer
 import nb.absolute.zero.backend.getPendingFreezeExplanation
-import nb.absolute.zero.backend.isRootAvailable
+import nb.absolute.zero.backend.shouldUseRoot
 import nb.absolute.zero.database.FreezeMode
 import nb.absolute.zero.database.usageStatsAvailable
 import java.util.Locale
@@ -92,7 +92,7 @@ class ViewHolderApp(
 			} else {
 				listItem.freeze(context)
 			}
-			if (isRootAvailable) {
+			if (context.shouldUseRoot()) {
 				// With root, this screen is not left while freezing, so refresh here.
 				appsListAdapter.refresh()
 			}

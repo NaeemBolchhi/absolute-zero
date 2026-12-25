@@ -35,7 +35,9 @@ import nb.absolute.zero.R
 import nb.absolute.zero.backend.FreezerService
 import nb.absolute.zero.backend.freezeAppsUsingRoot
 import nb.absolute.zero.backend.getAppsPendingFreeze
-import nb.absolute.zero.backend.isRootAvailable
+import nb.absolute.zero.backend.FreezeMethod
+import nb.absolute.zero.backend.freezeMethod
+import nb.absolute.zero.backend.shouldUseRoot
 import nb.absolute.zero.database.getPrefs
 import nb.absolute.zero.database.prefUseAccessibilityService
 import nb.absolute.zero.database.prefShowExplainingDialog
@@ -60,7 +62,7 @@ class FreezeShortcutActivity : Activity() {
 		activity = this
 		isBeingNewlyCreated = true
 
-		screenOff = (intent.getStringExtra("extraID") == "dyn_screenOff")
+		screenOff = (intent.getStringExtra(EXTRA_ID) == EXTRA_SCREEN_OFF)
 
 		if (Intent.ACTION_CREATE_SHORTCUT == intent.action) {
 			setResult(RESULT_OK, createShortcutResultIntent(this))
@@ -102,7 +104,7 @@ class FreezeShortcutActivity : Activity() {
 
 	private fun performFreeze() {
 
-		if (isRootAvailable) {
+		if (shouldUseRoot()) {
 			freezeAppsUsingRoot(getAppsPendingFreeze(this), this, screenOff)
 			finish()
 			return
@@ -111,18 +113,21 @@ class FreezeShortcutActivity : Activity() {
 		if (ShizukuFreezer.isReady(this)) {
 			val pending = getAppsPendingFreeze(applicationContext)
 			if (pending.isEmpty()) toast(getString(R.string.NothingToFreeze), Toast.LENGTH_SHORT)
-			else ShizukuFreezer.freeze(this, pending, screenOff)
+			if (pending.isNotEmpty() || screenOff) ShizukuFreezer.freeze(this, pending, screenOff)
 			finish()
 			return
 		}
 		if (ShizukuFreezer.isEnabledByUser(this)) {
 			// Fall back to the accessibility service or manual freezing
 			toast(getString(R.string.shizuku_not_running), Toast.LENGTH_LONG)
+		} else if (freezeMethod == FreezeMethod.ROOT) {
+			toast(getString(R.string.root_not_available), Toast.LENGTH_LONG)
 		}
 
 		val appsPendingFreeze = getAppsPendingFreeze(applicationContext)
 		if (appsPendingFreeze.isEmpty()) {
 			toast(getString(R.string.NothingToFreeze), Toast.LENGTH_SHORT)
+			turnOffScreenIfRequested()
 			finish()
 			return
 		}
@@ -148,7 +153,7 @@ class FreezeShortcutActivity : Activity() {
 		if (!FreezerService.isEnabled) {
 			// Sometimes the accessibility service is disabled for some reason.
 			// In this case, tell the user to re-enable it:
-			if (prefUseAccessibilityService) {
+			if (freezeMethod == FreezeMethod.ACCESSIBILITY && prefUseAccessibilityService) {
 				promptForAccessibility()
 				return
 			}
@@ -165,6 +170,7 @@ class FreezeShortcutActivity : Activity() {
 					.setNegativeButton(R.string.freeze_manually_no) { _, _ ->
 						prefUseAccessibilityService =
 							true // apparently the user wants to use the accessibility service
+						freezeMethod = FreezeMethod.ACCESSIBILITY
 						recreate()
 					}
 					.show()
@@ -179,9 +185,19 @@ class FreezeShortcutActivity : Activity() {
 			} else {
 				onFreezeFinishedListener?.invoke(this)
 				onFreezeFinishedListener = null
+				turnOffScreenIfRequested()
 				finish()
 				Log.i(TAG, "Finished freezing")
 			}
+		}
+	}
+
+	/** For freezing with the accessibility service or manually; root and Shizuku do this themselves. */
+	private fun turnOffScreenIfRequested() {
+		if (!screenOff) return
+		isWorking = false // Otherwise the screen turning off counts as the user aborting
+		if (!FreezerService.lockScreen()) {
+			toast(getString(R.string.screen_off_unavailable), Toast.LENGTH_LONG)
 		}
 	}
 
@@ -261,7 +277,7 @@ class FreezeShortcutActivity : Activity() {
 			return intent
 		}
 
-		private fun createShortcutIntent(context: Context): Intent {
+		fun createShortcutIntent(context: Context, screenOff: Boolean = false): Intent {
 			val shortcutIntent =
 				Intent(context.applicationContext, FreezeShortcutActivity::class.java)
 			shortcutIntent.addFlags(
@@ -269,11 +285,12 @@ class FreezeShortcutActivity : Activity() {
 						Intent.FLAG_ACTIVITY_NEW_TASK or
 						Intent.FLAG_ACTIVITY_NO_ANIMATION
 			)
+			if (screenOff) shortcutIntent.putExtra(EXTRA_ID, EXTRA_SCREEN_OFF)
 			return shortcutIntent
 		}
 
 		fun freezeAppsPendingFreeze(context: Context) {
-			if (isRootAvailable)
+			if (context.shouldUseRoot())
 				freezeAppsUsingRoot(getAppsPendingFreeze(context), context)
 			else if (ShizukuFreezer.isReady(context))
 				ShizukuFreezer.freeze(context, getAppsPendingFreeze(context))
@@ -287,7 +304,7 @@ class FreezeShortcutActivity : Activity() {
 		 * @return true if the settings intent ths been launched and you have to wait with freezing the next app.
 		 */
 		fun freezeApp(packageName: String, context: Context): Boolean {
-			if (isRootAvailable) {
+			if (context.shouldUseRoot()) {
 				freezeAppsUsingRoot(listOf(packageName), context)
 				return false
 			}
@@ -331,10 +348,14 @@ class FreezeShortcutActivity : Activity() {
 		 */
 		private fun onAppCouldNotBeFrozen(context: Context) {
 			Log.w(TAG, "AppCouldNotBeFrozen, restarting FreezeShortcutActivity")
-			context.startActivity(createShortcutIntent(context))
+			context.startActivity(createShortcutIntent(context, activity?.screenOff == true))
 		}
 	}
 }
 
 
 private const val TAG = "SF-FreezeShortcutAct"
+
+// Also used in res/xml/shortcuts.xml
+private const val EXTRA_ID = "extraID"
+private const val EXTRA_SCREEN_OFF = "dyn_screenOff"

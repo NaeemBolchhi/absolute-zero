@@ -22,6 +22,8 @@ package nb.absolute.zero
 import com.google.android.material.color.DynamicColors
 import android.app.Application
 import android.content.Intent
+import android.content.pm.ShortcutManager
+import android.os.Build
 import android.util.Log
 import android.widget.Toast
 import nb.absolute.zero.userInterface.mainActivity.MainActivity
@@ -33,6 +35,11 @@ class MyApplication : Application() {
 	override fun onCreate() {
 		super.onCreate()
 		DynamicColors.applyToActivitiesIfAvailable(this)
+
+		// Earlier versions added a "Screen off" shortcut after a root freeze; it is in shortcuts.xml now
+		if (Build.VERSION.SDK_INT >= 25) {
+			getSystemService(ShortcutManager::class.java)?.removeDynamicShortcuts(listOf("FreezeShortcutOff"))
+		}
 
 
 		/*//This can be used to delay the app start for debugging purposes (especially the Android Studio Profiler):
