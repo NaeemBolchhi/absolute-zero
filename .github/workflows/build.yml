@@ -37,8 +37,21 @@ jobs:
             echo "::warning::No signing secrets set, building a debug APK."
             gradle assembleDebug --stacktrace
           fi
+      - name: Collect APK
+        env:
+          VERSION: ${{ steps.config.outputs.version }}
+        run: |
+          mapfile -t apks < <(find build/outputs/apk -type f -name '*.apk')
+          if [ "${#apks[@]}" -ne 1 ]; then
+            echo "::error::Expected exactly 1 APK, found ${#apks[@]}: ${apks[*]}"
+            exit 1
+          fi
+          NAME="AbsoluteZero-v${VERSION#v}-${GITHUB_RUN_NUMBER}"
+          mkdir -p dist
+          cp "${apks[0]}" "dist/$NAME.apk"
+          echo "APK_NAME=$NAME" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v7
         with:
-          name: AbsoluteZero-${{ steps.config.outputs.version }}-build${{ github.run_number }}
-          path: build/outputs/apk/**/*.apk
+          name: ${{ env.APK_NAME }}
+          path: dist/${{ env.APK_NAME }}.apk
           if-no-files-found: error
